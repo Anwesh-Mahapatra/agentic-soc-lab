@@ -1,0 +1,46 @@
+winlogbeat.event_logs:
+  # Core
+  - name: Security
+  - name: System
+  - name: Application
+  - name: Microsoft-Windows-Sysmon/Operational
+
+  # Script and execution
+  - name: Microsoft-Windows-PowerShell/Operational
+  - name: Windows PowerShell
+  - name: Microsoft-Windows-WMI-Activity/Operational
+  - name: Microsoft-Windows-TaskScheduler/Operational
+  - name: Microsoft-Windows-Bits-Client/Operational
+  - name: Microsoft-Windows-Shell-Core/Operational
+  - name: Microsoft-Windows-CodeIntegrity/Operational
+
+  # Remote access and lateral movement
+  - name: Microsoft-Windows-TerminalServices-LocalSessionManager/Operational
+  - name: Microsoft-Windows-TerminalServices-RemoteConnectionManager/Operational
+  - name: Microsoft-Windows-WinRM/Operational
+  - name: Microsoft-Windows-SMBClient/Security
+  - name: Microsoft-Windows-SMBServer/Security
+  - name: Microsoft-Windows-NTLM/Operational
+
+  # Defences
+  - name: Microsoft-Windows-Windows Defender/Operational
+  - name: Microsoft-Windows-Windows Firewall With Advanced Security/Firewall
+
+  # Printer exploitation (e.g. PrintNightmare)
+  - name: Microsoft-Windows-PrintService/Operational
+
+winlogbeat.ignore_missing_channel: true
+
+tags: ["lab", "windows-sandbox"]
+
+setup.template.enabled: false
+setup.ilm.check_exists: false
+
+output.elasticsearch:
+  hosts: ["${ES_HOST}"]
+  username: "winlogbeat_sandbox"
+  password: "${ES_PASSWORD}"
+  pipeline: "winlogbeat-%{[agent.version]}-routing"
+
+processors:
+  - add_host_metadata: ~
