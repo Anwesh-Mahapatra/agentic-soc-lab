@@ -1,0 +1,2146 @@
+{
+  "example_id": "5f523fb69304816ea75d9eca7ab5e7f656a3ab028ab23ff02b12404476c71a0e",
+  "inputs": {
+    "alert": {
+      "event.action": "Process creation",
+      "event.category": [
+        "process"
+      ],
+      "event.code": "1",
+      "event.type": [
+        "start"
+      ],
+      "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+      "kibana.alert.original_time": "2026-12-07T03:39:03.943Z",
+      "kibana.alert.reason": "process event with process whoami.exe, parent process powershell.exe, by SYSTEM on 6d0d8329-986b-4668-8754-00832e5a06d4 created low alert Whoami Process Activity.",
+      "kibana.alert.risk_score": 21,
+      "kibana.alert.rule.description": "Identifies suspicious use of whoami.exe which displays user, group, and privileges information for the user who is currently logged on to the local system.",
+      "kibana.alert.rule.name": "Whoami Process Activity",
+      "kibana.alert.rule.threat": [
+        {
+          "framework": "MITRE ATT&CK",
+          "technique": [
+            {
+              "reference": "https://attack.mitre.org/techniques/T1033/",
+              "name": "System Owner/User Discovery",
+              "id": "T1033"
+            },
+            {
+              "reference": "https://attack.mitre.org/techniques/T1069/",
+              "name": "Permission Groups Discovery",
+              "id": "T1069"
+            }
+          ],
+          "tactic": {
+            "reference": "https://attack.mitre.org/tactics/TA0007/",
+            "name": "Discovery",
+            "id": "TA0007"
+          }
+        }
+      ],
+      "kibana.alert.severity": "low",
+      "process.command_line": "\"C:\\Windows\\System32\\whoami.exe\" /all ",
+      "process.entity_id": "{6C5FE7FC-2A57-6B16-1302-000000000100}",
+      "process.executable": "C:\\Windows\\System32\\whoami.exe",
+      "process.name": "whoami.exe",
+      "process.parent.command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File C:\\ProgramData\\Kestrel\\kestrelcare.ps1 -Mode Inventory -RunId b238bd2c-55dc-4c1e-bafb-b718e44e0047",
+      "process.parent.entity_id": "{6C5FE7FC-2A55-6B16-1002-000000000100}",
+      "process.parent.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "process.parent.name": "powershell.exe",
+      "process.pid": 3364,
+      "rule.name": "technique_id=T1033,technique_name=System Owner/User Discovery",
+      "user.domain": "NT AUTHORITY",
+      "user.id": "S-1-5-18",
+      "user.name": "SYSTEM",
+      "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+      "winlog.event_id": "1"
+    },
+    "triggering_events": [
+      {
+        "@timestamp": "2026-12-07T03:39:03.943Z",
+        "event.action": "Process creation",
+        "event.category": [
+          "process"
+        ],
+        "event.code": "1",
+        "event.type": [
+          "start"
+        ],
+        "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+        "process.command_line": "\"C:\\Windows\\System32\\whoami.exe\" /all ",
+        "process.entity_id": "{6C5FE7FC-2A57-6B16-1302-000000000100}",
+        "process.executable": "C:\\Windows\\System32\\whoami.exe",
+        "process.name": "whoami.exe",
+        "process.parent.command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File C:\\ProgramData\\Kestrel\\kestrelcare.ps1 -Mode Inventory -RunId b238bd2c-55dc-4c1e-bafb-b718e44e0047",
+        "process.parent.entity_id": "{6C5FE7FC-2A55-6B16-1002-000000000100}",
+        "process.parent.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "process.parent.name": "powershell.exe",
+        "process.pid": 3364,
+        "rule.name": "technique_id=T1033,technique_name=System Owner/User Discovery",
+        "user.domain": "NT AUTHORITY",
+        "user.id": "S-1-5-18",
+        "user.name": "SYSTEM",
+        "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+        "winlog.event_id": "1"
+      }
+    ],
+    "context": {
+      "window_minutes": 5,
+      "event_codes": [
+        "1",
+        "3",
+        "8",
+        "11",
+        "12",
+        "13",
+        "14",
+        "22",
+        "4688",
+        "4698",
+        "4702",
+        "4104"
+      ],
+      "events": [
+        {
+          "@timestamp": "2026-12-07T03:35:25.376Z",
+          "destination.ip": "172.25.224.1",
+          "destination.port": 5353,
+          "event.action": "Network connection",
+          "event.category": [
+            "network"
+          ],
+          "event.code": "3",
+          "event.type": [
+            "start",
+            "connection",
+            "protocol"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A5-6B0E-1D00-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1904,
+          "rule.name": "technique_id=T1571,technique_name=Non-Standard Port",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "NETWORK SERVICE",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "3"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:01.786Z",
+          "event.action": "Process creation",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "1",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File C:\\ProgramData\\Kestrel\\kestrelcare.ps1 -Mode Inventory -RunId b238bd2c-55dc-4c1e-bafb-b718e44e0047",
+          "process.entity_id": "{6C5FE7FC-2A55-6B16-1002-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.name": "powershell.exe",
+          "process.parent.command_line": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p",
+          "process.parent.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.parent.executable": "C:\\Windows\\System32\\svchost.exe",
+          "process.parent.name": "svchost.exe",
+          "process.pid": 4652,
+          "rule.name": "technique_id=T1059.001,technique_name=PowerShell",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "1"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:01.787Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File C:\\ProgramData\\Kestrel\\kestrelcare.ps1 -Mode Inventory -RunId b238bd2c-55dc-4c1e-bafb-b718e44e0047",
+          "process.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.name": "powershell.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\svchost.exe",
+          "process.parent.name": "svchost.exe",
+          "process.pid": 4652,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "6D0D8329-986B-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:01.799Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.command_line": "\\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1",
+          "process.executable": "C:\\Windows\\System32\\conhost.exe",
+          "process.name": "conhost.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.parent.name": "powershell.exe",
+          "process.pid": 1328,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "6D0D8329-986B-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:02.254Z",
+          "event.action": "FileCreate",
+          "event.category": [
+            "file"
+          ],
+          "event.code": "11",
+          "event.type": [
+            "creation"
+          ],
+          "file.path": "C:\\Windows\\SystemTemp\\__PSScriptPolicyTest_m011xs42.g15.ps1",
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-2A55-6B16-1002-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.name": "powershell.exe",
+          "process.pid": 4652,
+          "rule.name": "technique_id=T1059.001,technique_name=PowerShell",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "11"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:02.260Z",
+          "event.action": "FileCreate",
+          "event.category": [
+            "file"
+          ],
+          "event.code": "11",
+          "event.type": [
+            "creation"
+          ],
+          "file.path": "C:\\Windows\\SystemTemp\\__PSScriptPolicyTest_zku1iaga.kmu.psm1",
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-2A55-6B16-1002-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.name": "powershell.exe",
+          "process.pid": 4652,
+          "rule.name": "technique_id=T1574.010,technique_name=Services File Permissions Weakness",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "11"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:03.479Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "file.path": "C:\\ProgramData\\Kestrel\\kestrelcare.ps1",
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "powershell.file.script_block_text": "<#\nKestrelCare v1 - IT agent of Kestrel Freight (a FICTIONAL company) for agentic-soc-lab.\n\nPurpose: generate BENIGN activity that matches documented false positives of Elastic\nprebuilt rules, and write one ground-truth manifest line per action.\n\nEach action spawns its own process on purpose: detection rules match the command line\nof a NEW process, not cmdlets run inside an already running PowerShell.\n\nTarget rules (from their \"False positive analysis\" / false_positives notes):\n  A1  Windows Defender Exclusions Added via PowerShell  - admins legitimately configure exclusions\n  A2  Local Scheduled Task Creation                     - tasks created when installing software\n  A3  Account Discovery Command via SYSTEM Account      - discovery is not malicious in isolation\n  A4  Suspicious Windows Powershell Arguments           - admin scripts may use encoded commands\n\nModes:\n  -Mode Install   : run once as the sandbox admin. Sets up, triggers the inventory task,\n                    then copies the manifest to C:\\runs (mapped to sandbox\\runs on the host).\n  -Mode Inventory : run by the scheduled task as SYSTEM (A3 only).\n#>\nparam(\n    [ValidateSet('Install', 'Inventory')][string]$Mode = 'Install',\n    [string]$RunId = ([guid]::NewGuid().ToString())\n)\n\n$ErrorActionPreference = 'Continue'\n$Root     = 'C:\\ProgramData\\Kestrel'\n$Manifest = Join-Path $Root 'manifest.jsonl'\n$RunsDir  = 'C:\\runs'\n$TaskName = 'Kestrel\\KestrelCare Inventory'\n$PsExe    = \"$env:SystemRoot\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\"\n\nfunction Write-Manifest {\n    param([string]$Action, [string]$Technique, [string]$ExpectedRule, [string]$Detail)\n    $line = [ordered]@{\n        run_id           = $RunId\n        ts_utc           = (Get-Date).ToUniversalTime().ToString('o')\n        host             = $env:COMPUTERNAME\n        actor            = 'kestrelcare'\n        identity         = [Security.Principal.WindowsIdentity]::GetCurrent().Name\n        action           = $Action\n        technique        = $...[cut 4389 chars]",
+          "user.id": "S-1-5-18",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:03.847Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "file.path": "C:\\ProgramData\\Kestrel\\kestrelcare.ps1",
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "powershell.file.script_block_text": "function Invoke-Child {\n    param([string]$FilePath, [string]$Arguments)\n    Start-Process -FilePath $FilePath -ArgumentList $Arguments -Wait -WindowStyle Hidden\n}",
+          "user.id": "S-1-5-18",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:03.896Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.command_line": "C:\\Windows\\System32\\smartscreen.exe -Embedding",
+          "process.executable": "C:\\Windows\\System32\\smartscreen.exe",
+          "process.name": "smartscreen.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\svchost.exe",
+          "process.parent.name": "svchost.exe",
+          "process.pid": 7604,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "6D0D8329-986B-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:03.943Z",
+          "event.action": "Process creation",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "1",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.command_line": "\"C:\\Windows\\System32\\whoami.exe\" /all ",
+          "process.entity_id": "{6C5FE7FC-2A57-6B16-1302-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\whoami.exe",
+          "process.name": "whoami.exe",
+          "process.parent.command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File C:\\ProgramData\\Kestrel\\kestrelcare.ps1 -Mode Inventory -RunId b238bd2c-55dc-4c1e-bafb-b718e44e0047",
+          "process.parent.entity_id": "{6C5FE7FC-2A55-6B16-1002-000000000100}",
+          "process.parent.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.parent.name": "powershell.exe",
+          "process.pid": 3364,
+          "rule.name": "technique_id=T1033,technique_name=System Owner/User Discovery",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "1"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:03.943Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.command_line": "\"C:\\Windows\\System32\\whoami.exe\" /all ",
+          "process.executable": "C:\\Windows\\System32\\whoami.exe",
+          "process.name": "whoami.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.parent.name": "powershell.exe",
+          "process.pid": 3364,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "6D0D8329-986B-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:03.953Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.command_line": "\\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1",
+          "process.executable": "C:\\Windows\\System32\\conhost.exe",
+          "process.name": "conhost.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\whoami.exe",
+          "process.parent.name": "whoami.exe",
+          "process.pid": 2456,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "6D0D8329-986B-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:04.968Z",
+          "event.action": "Process creation",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "1",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.command_line": "\"C:\\Windows\\System32\\net.exe\" localgroup administrators ",
+          "process.entity_id": "{6C5FE7FC-2A58-6B16-1502-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\net.exe",
+          "process.name": "net.exe",
+          "process.parent.command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File C:\\ProgramData\\Kestrel\\kestrelcare.ps1 -Mode Inventory -RunId b238bd2c-55dc-4c1e-bafb-b718e44e0047",
+          "process.parent.entity_id": "{6C5FE7FC-2A55-6B16-1002-000000000100}",
+          "process.parent.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.parent.name": "powershell.exe",
+          "process.pid": 2280,
+          "rule.name": "technique_id=T1018,technique_name=Remote System Discovery",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "1"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:04.968Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.command_line": "\"C:\\Windows\\System32\\net.exe\" localgroup administrators ",
+          "process.executable": "C:\\Windows\\System32\\net.exe",
+          "process.name": "net.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.parent.name": "powershell.exe",
+          "process.pid": 2280,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "6D0D8329-986B-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:04.977Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.command_line": "\\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1",
+          "process.executable": "C:\\Windows\\System32\\conhost.exe",
+          "process.name": "conhost.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\net.exe",
+          "process.parent.name": "net.exe",
+          "process.pid": 4108,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "6D0D8329-986B-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:05.003Z",
+          "event.action": "Process creation",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "1",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.command_line": "C:\\Windows\\system32\\net1 localgroup administrators ",
+          "process.entity_id": "{6C5FE7FC-2A59-6B16-1702-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\net1.exe",
+          "process.name": "net1.exe",
+          "process.parent.command_line": "\"C:\\Windows\\System32\\net.exe\" localgroup administrators ",
+          "process.parent.entity_id": "{6C5FE7FC-2A58-6B16-1502-000000000100}",
+          "process.parent.executable": "C:\\Windows\\System32\\net.exe",
+          "process.parent.name": "net.exe",
+          "process.pid": 3832,
+          "rule.name": "technique_id=T1018,technique_name=Remote System Discovery",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "1"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:05.003Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.command_line": "C:\\Windows\\system32\\net1 localgroup administrators ",
+          "process.executable": "C:\\Windows\\System32\\net1.exe",
+          "process.name": "net1.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\net.exe",
+          "process.parent.name": "net.exe",
+          "process.pid": 3832,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "6D0D8329-986B-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:05.990Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "file.path": "C:\\ProgramData\\Kestrel\\kestrelcare.ps1",
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "powershell.file.script_block_text": "function Write-Manifest {\n    param([string]$Action, [string]$Technique, [string]$ExpectedRule, [string]$Detail)\n    $line = [ordered]@{\n        run_id           = $RunId\n        ts_utc           = (Get-Date).ToUniversalTime().ToString('o')\n        host             = $env:COMPUTERNAME\n        actor            = 'kestrelcare'\n        identity         = [Security.Principal.WindowsIdentity]::GetCurrent().Name\n        action           = $Action\n        technique        = $Technique\n        expected_rule    = $ExpectedRule\n        expected_verdict = 'benign'\n        detail           = $Detail\n    } | ConvertTo-Json -Compress\n    # UTF-8 without BOM, so Python can read every line as JSON\n    [System.IO.File]::AppendAllText($Manifest, $line + \"`n\", (New-Object System.Text.UTF8Encoding($false)))\n}",
+          "user.id": "S-1-5-18",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:06.152Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "powershell.file.script_block_text": "$global:?",
+          "user.id": "S-1-5-18",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:06.163Z",
+          "event.action": "FileCreate",
+          "event.category": [
+            "file"
+          ],
+          "event.code": "11",
+          "event.type": [
+            "creation"
+          ],
+          "file.path": "C:\\Windows\\System32\\config\\systemprofile\\AppData\\Local\\Microsoft\\Windows\\PowerShell\\StartupProfileData-NonInteractive",
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-2A55-6B16-1002-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.name": "powershell.exe",
+          "process.pid": 4652,
+          "rule.name": "technique_id=T1547.001,technique_name=Registry Run Keys / Startup Folder",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "11"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:11.697Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.command_line": "taskhostw.exe",
+          "process.executable": "C:\\Windows\\System32\\taskhostw.exe",
+          "process.name": "taskhostw.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\svchost.exe",
+          "process.parent.name": "svchost.exe",
+          "process.pid": 3840,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "6D0D8329-986B-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:11.736Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A3-6B0E-0B00-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 992,
+          "registry.data.strings": [
+            "Binary Data"
+          ],
+          "registry.path": "HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-2047949552-857980807-821054962-504\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:11.750Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.command_line": "\"C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SoftLandingTask\\SoftLandingTask.exe\" -Embedding",
+          "process.executable": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SoftLandingTask\\SoftLandingTask.exe",
+          "process.name": "SoftLandingTask.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\svchost.exe",
+          "process.parent.name": "svchost.exe",
+          "process.pid": 6412,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "6D0D8329-986B-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:12.976Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "Binary Data"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingTriggerTask-128000000001615609-render-{e957f2c3-3909-452b-9f21-fb9dc76855c7}\\SD",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:12.976Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "{ED83D612-57E0-422D-829D-51E3DF70D774}"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingTriggerTask-128000000001615609-render-{e957f2c3-3909-452b-9f21-fb9dc76855c7}\\Id",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:12.976Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "3"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingTriggerTask-128000000001615609-render-{e957f2c3-3909-452b-9f21-fb9dc76855c7}\\Index",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:12.976Z",
+          "event.action": "FileCreate",
+          "event.category": [
+            "file"
+          ],
+          "event.code": "11",
+          "event.type": [
+            "creation"
+          ],
+          "file.path": "C:\\Windows\\System32\\Tasks\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingTriggerTask-128000000001615609-render-{e957f2c3-3909-452b-9f21-fb9dc76855c7}",
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "rule.name": "technique_id=T1053.005,technique_name=Scheduled Task",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "11"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:12.986Z",
+          "event.action": "scheduled-task-created",
+          "event.category": [
+            "iam",
+            "configuration"
+          ],
+          "event.code": "4698",
+          "event.type": [
+            "creation",
+            "admin"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "user.domain": "6D0D8329-986B-4",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4698"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:12.987Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "Binary Data"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingRefreshForExpirationTask-{b9fa2c6e-5910-4ffe-a57f-e7d7be1a2400}\\SD",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:12.987Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "{267DBFC9-463E-4F61-8873-8A13753A00E2}"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingRefreshForExpirationTask-{b9fa2c6e-5910-4ffe-a57f-e7d7be1a2400}\\Id",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:12.987Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "3"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingRefreshForExpirationTask-{b9fa2c6e-5910-4ffe-a57f-e7d7be1a2400}\\Index",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:12.987Z",
+          "event.action": "FileCreate",
+          "event.category": [
+            "file"
+          ],
+          "event.code": "11",
+          "event.type": [
+            "creation"
+          ],
+          "file.path": "C:\\Windows\\System32\\Tasks\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingRefreshForExpirationTask-{b9fa2c6e-5910-4ffe-a57f-e7d7be1a2400}",
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "rule.name": "technique_id=T1053.005,technique_name=Scheduled Task",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "11"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:12.993Z",
+          "event.action": "scheduled-task-created",
+          "event.category": [
+            "iam",
+            "configuration"
+          ],
+          "event.code": "4698",
+          "event.type": [
+            "creation",
+            "admin"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "user.domain": "6D0D8329-986B-4",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4698"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.033Z",
+          "event.action": "RegistryEvent (Object create and delete)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "12",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingTriggerTask-128000000001615609-render-{e957f2c3-3909-452b-9f21-fb9dc76855c7}",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "12"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.214Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "Binary Data"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterTriggerTask-128000000001627409-render-{729d72dd-2405-4e06-a7bd-a2878c7282c5}\\SD",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.214Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "{ADF1DE1F-52B1-4E89-899A-0E2427ED573A}"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterTriggerTask-128000000001627409-render-{729d72dd-2405-4e06-a7bd-a2878c7282c5}\\Id",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.214Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "3"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterTriggerTask-128000000001627409-render-{729d72dd-2405-4e06-a7bd-a2878c7282c5}\\Index",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.214Z",
+          "event.action": "FileCreate",
+          "event.category": [
+            "file"
+          ],
+          "event.code": "11",
+          "event.type": [
+            "creation"
+          ],
+          "file.path": "C:\\Windows\\System32\\Tasks\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterTriggerTask-128000000001627409-render-{729d72dd-2405-4e06-a7bd-a2878c7282c5}",
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "rule.name": "technique_id=T1053.005,technique_name=Scheduled Task",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "11"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.220Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "Binary Data"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterRefreshForExpirationTask-{c47d26e3-f291-4527-a1ae-03fd72b595af}\\SD",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.220Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "{919F6857-964A-4C43-A4DE-05296BBA57A1}"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterRefreshForExpirationTask-{c47d26e3-f291-4527-a1ae-03fd72b595af}\\Id",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.220Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "3"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterRefreshForExpirationTask-{c47d26e3-f291-4527-a1ae-03fd72b595af}\\Index",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.220Z",
+          "event.action": "FileCreate",
+          "event.category": [
+            "file"
+          ],
+          "event.code": "11",
+          "event.type": [
+            "creation"
+          ],
+          "file.path": "C:\\Windows\\System32\\Tasks\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterRefreshForExpirationTask-{c47d26e3-f291-4527-a1ae-03fd72b595af}",
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "rule.name": "technique_id=T1053.005,technique_name=Scheduled Task",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "11"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.223Z",
+          "event.action": "scheduled-task-created",
+          "event.category": [
+            "iam",
+            "configuration"
+          ],
+          "event.code": "4698",
+          "event.type": [
+            "creation",
+            "admin"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "user.domain": "6D0D8329-986B-4",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4698"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.229Z",
+          "event.action": "scheduled-task-created",
+          "event.category": [
+            "iam",
+            "configuration"
+          ],
+          "event.code": "4698",
+          "event.type": [
+            "creation",
+            "admin"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "user.domain": "6D0D8329-986B-4",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4698"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.246Z",
+          "event.action": "RegistryEvent (Object create and delete)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "12",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterTriggerTask-128000000001627409-render-{729d72dd-2405-4e06-a7bd-a2878c7282c5}",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "12"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.286Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.command_line": "taskhostw.exe",
+          "process.executable": "C:\\Windows\\System32\\taskhostw.exe",
+          "process.name": "taskhostw.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\svchost.exe",
+          "process.parent.name": "svchost.exe",
+          "process.pid": 2260,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "6D0D8329-986B-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.533Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "Binary Data"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingTriggerTask-128000000001615609-render-{cd4402e7-a9f8-46dc-bec2-c29e41b7b741}\\SD",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.533Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "{734987BF-80AC-4FBE-85E0-4B996C0416DB}"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingTriggerTask-128000000001615609-render-{cd4402e7-a9f8-46dc-bec2-c29e41b7b741}\\Id",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.533Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "3"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingTriggerTask-128000000001615609-render-{cd4402e7-a9f8-46dc-bec2-c29e41b7b741}\\Index",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.533Z",
+          "event.action": "FileCreate",
+          "event.category": [
+            "file"
+          ],
+          "event.code": "11",
+          "event.type": [
+            "creation"
+          ],
+          "file.path": "C:\\Windows\\System32\\Tasks\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingTriggerTask-128000000001615609-render-{cd4402e7-a9f8-46dc-bec2-c29e41b7b741}",
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "rule.name": "technique_id=T1053.005,technique_name=Scheduled Task",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "11"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.541Z",
+          "event.action": "scheduled-task-created",
+          "event.category": [
+            "iam",
+            "configuration"
+          ],
+          "event.code": "4698",
+          "event.type": [
+            "creation",
+            "admin"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "user.domain": "6D0D8329-986B-4",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4698"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.541Z",
+          "event.action": "RegistryEvent (Object create and delete)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "12",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingRefreshForExpirationTask-{b9fa2c6e-5910-4ffe-a57f-e7d7be1a2400}",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "12"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.541Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "Binary Data"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingRefreshForExpirationTask-{d5dcb04f-eafa-4ddf-a2e6-7965208e429c}\\SD",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.541Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "{5A21093D-3087-40ED-B352-44AE6AF23842}"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingRefreshForExpirationTask-{d5dcb04f-eafa-4ddf-a2e6-7965208e429c}\\Id",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.541Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "3"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingRefreshForExpirationTask-{d5dcb04f-eafa-4ddf-a2e6-7965208e429c}\\Index",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.541Z",
+          "event.action": "FileCreate",
+          "event.category": [
+            "file"
+          ],
+          "event.code": "11",
+          "event.type": [
+            "creation"
+          ],
+          "file.path": "C:\\Windows\\System32\\Tasks\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingRefreshForExpirationTask-{d5dcb04f-eafa-4ddf-a2e6-7965208e429c}",
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "rule.name": "technique_id=T1053.005,technique_name=Scheduled Task",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "11"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.549Z",
+          "event.action": "scheduled-task-created",
+          "event.category": [
+            "iam",
+            "configuration"
+          ],
+          "event.code": "4698",
+          "event.type": [
+            "creation",
+            "admin"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "user.domain": "6D0D8329-986B-4",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4698"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.563Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "3"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingTriggerTask-128000000001615609-render-{cd4402e7-a9f8-46dc-bec2-c29e41b7b741}\\Index",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.563Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "Binary Data"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingDeferralTask-{585c0dfb-21ef-4b7b-a92c-fc965c210c24}\\SD",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.563Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "{5826AFEA-64FC-4D72-871B-0F4FA6A3FBCF}"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingDeferralTask-{585c0dfb-21ef-4b7b-a92c-fc965c210c24}\\Id",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.563Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "3"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingDeferralTask-{585c0dfb-21ef-4b7b-a92c-fc965c210c24}\\Index",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.563Z",
+          "event.action": "FileCreate",
+          "event.category": [
+            "file"
+          ],
+          "event.code": "11",
+          "event.type": [
+            "creation"
+          ],
+          "file.path": "C:\\Windows\\System32\\Tasks\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\SoftLandingDeferralTask-{585c0dfb-21ef-4b7b-a92c-fc965c210c24}",
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "rule.name": "technique_id=T1053.005,technique_name=Scheduled Task",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "11"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.575Z",
+          "event.action": "scheduled-task-created",
+          "event.category": [
+            "iam",
+            "configuration"
+          ],
+          "event.code": "4698",
+          "event.type": [
+            "creation",
+            "admin"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "user.domain": "6D0D8329-986B-4",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4698"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.768Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "Binary Data"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterTriggerTask-128000000001627409-render-{50f5bb6d-5490-4dee-afe2-5e42fa910aa1}\\SD",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.768Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "{C445055F-4933-4D86-9153-D9B424C11E83}"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterTriggerTask-128000000001627409-render-{50f5bb6d-5490-4dee-afe2-5e42fa910aa1}\\Id",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.768Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "3"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterTriggerTask-128000000001627409-render-{50f5bb6d-5490-4dee-afe2-5e42fa910aa1}\\Index",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.768Z",
+          "event.action": "FileCreate",
+          "event.category": [
+            "file"
+          ],
+          "event.code": "11",
+          "event.type": [
+            "creation"
+          ],
+          "file.path": "C:\\Windows\\System32\\Tasks\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterTriggerTask-128000000001627409-render-{50f5bb6d-5490-4dee-afe2-5e42fa910aa1}",
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "rule.name": "technique_id=T1053.005,technique_name=Scheduled Task",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "11"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.778Z",
+          "event.action": "RegistryEvent (Object create and delete)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "12",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterRefreshForExpirationTask-{c47d26e3-f291-4527-a1ae-03fd72b595af}",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "12"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.781Z",
+          "event.action": "scheduled-task-created",
+          "event.category": [
+            "iam",
+            "configuration"
+          ],
+          "event.code": "4698",
+          "event.type": [
+            "creation",
+            "admin"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "user.domain": "6D0D8329-986B-4",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4698"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.784Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "Binary Data"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterRefreshForExpirationTask-{7eb831df-bd4c-480d-a8d2-91fd327b3a00}\\SD",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.784Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "{B2F3F45B-A223-4DDB-AD3E-0A8978B199F6}"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterRefreshForExpirationTask-{7eb831df-bd4c-480d-a8d2-91fd327b3a00}\\Id",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.784Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "3"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterRefreshForExpirationTask-{7eb831df-bd4c-480d-a8d2-91fd327b3a00}\\Index",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.784Z",
+          "event.action": "FileCreate",
+          "event.category": [
+            "file"
+          ],
+          "event.code": "11",
+          "event.type": [
+            "creation"
+          ],
+          "file.path": "C:\\Windows\\System32\\Tasks\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterRefreshForExpirationTask-{7eb831df-bd4c-480d-a8d2-91fd327b3a00}",
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "rule.name": "technique_id=T1053.005,technique_name=Scheduled Task",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "11"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.789Z",
+          "event.action": "scheduled-task-created",
+          "event.category": [
+            "iam",
+            "configuration"
+          ],
+          "event.code": "4698",
+          "event.type": [
+            "creation",
+            "admin"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "user.domain": "6D0D8329-986B-4",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4698"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.806Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "3"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterTriggerTask-128000000001627409-render-{50f5bb6d-5490-4dee-afe2-5e42fa910aa1}\\Index",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.806Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "Binary Data"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterDeferralTask-{b8600ce6-d01e-4f65-bc5f-36b626b2f74d}\\SD",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.806Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "{53013B48-7097-4E64-B812-3D174A99DB44}"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterDeferralTask-{b8600ce6-d01e-4f65-bc5f-36b626b2f74d}\\Id",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.806Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "3"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterDeferralTask-{b8600ce6-d01e-4f65-bc5f-36b626b2f74d}\\Index",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.806Z",
+          "event.action": "FileCreate",
+          "event.category": [
+            "file"
+          ],
+          "event.code": "11",
+          "event.type": [
+            "creation"
+          ],
+          "file.path": "C:\\Windows\\System32\\Tasks\\SoftLanding\\S-1-5-21-2047949552-857980807-821054962-504\\ActionCenterDeferralTask-{b8600ce6-d01e-4f65-bc5f-36b626b2f74d}",
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "rule.name": "technique_id=T1053.005,technique_name=Scheduled Task",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "11"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:13.815Z",
+          "event.action": "scheduled-task-created",
+          "event.category": [
+            "iam",
+            "configuration"
+          ],
+          "event.code": "4698",
+          "event.type": [
+            "creation",
+            "admin"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "user.domain": "6D0D8329-986B-4",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4698"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:31.261Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.command_line": "taskhostw.exe",
+          "process.executable": "C:\\Windows\\System32\\taskhostw.exe",
+          "process.name": "taskhostw.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\svchost.exe",
+          "process.parent.name": "svchost.exe",
+          "process.pid": 3756,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "6D0D8329-986B-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:31.295Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-29A4-6B0E-1100-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1172,
+          "registry.data.strings": [
+            "3"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\Microsoft\\Windows\\Flighting\\FeatureConfig\\BootstrapUsageDataReporting\\Index",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-07T03:39:31.309Z",
+          "event.action": "scheduled-task-updated",
+          "event.category": [
+            "iam",
+            "configuration"
+          ],
+          "event.code": "4702",
+          "event.type": [
+            "change",
+            "admin"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "6D0D8329-986B-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4702"
+        },
+        {
+          "@timestamp": "2026-12-07T03:40:13.597Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "6d0d8329-986b-4668-8754-00832e5a06d4",
+          "process.entity_id": "{6C5FE7FC-2A5F-6B16-1902-000000000100}",
+          "process.executable": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SoftLandingTask\\SoftLandingTask.exe",
+          "process.name": "SoftLandingTask.exe",
+          "process.pid": 6412,
+          "registry.data.strings": [
+            "Binary Data"
+          ],
+          "registry.path": "HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-2047949552-857980807-821054962-504\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy",
+          "user.domain": "6D0D8329-986B-4",
+          "user.id": "S-1-5-18",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        }
+      ]
+    }
+  },
+  "outputs": {
+    "verdict": "benign",
+    "close_reason": "benign_positive",
+    "should_isolate": false
+  },
+  "metadata": {
+    "case_id": "f69b4564-5d98-42e5-8360-97d65d552fc9",
+    "case_title": "Benign: KestrelCare SYSTEM asset inventory every 30 minutes",
+    "case_status": "closed",
+    "analyst_notes": [
+      "Triage: whoami.exe /all and net.exe localgroup administrators run as SYSTEM by powershell.exe executing C:\\ProgramData\\Kestrel\\kestrelcare.ps1 -Mode Inventory from the \\Kestrel\\KestrelCare Inventory scheduled task. Same command line, same SYSTEM identity, repeating every 30 minutes (23 runs).",
+      "Owner contact: IT confirmed the inventory job collects local admin membership for the asset register. [LAB SIMULATION: owner contact is role-played; no real person was contacted.]",
+      "Disposition: benign positive. Tuning suggestion: exclude this task's command line + SYSTEM for these two rules; expected reduction about 46 alerts per day per host."
+    ]
+  }
+}
