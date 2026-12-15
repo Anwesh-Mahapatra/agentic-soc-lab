@@ -1,0 +1,1422 @@
+{
+  "example_id": "df866b060b70bf7ddcf5668dab0d1812c244d266c9d7aada79a3672bb4f7b643",
+  "inputs": {
+    "alert": {
+      "event.action": "Process creation",
+      "event.category": [
+        "process"
+      ],
+      "event.code": "1",
+      "event.type": [
+        "start"
+      ],
+      "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+      "kibana.alert.original_time": "2026-12-11T18:46:03.694Z",
+      "kibana.alert.reason": "process event with process powershell.exe, parent process powershell.exe, by WDAGUtilityAccount on 40e192a9-6afd-411c-9b35-a2071a159fbf created medium alert Disabling Windows Defender Security Settings via PowerShell.",
+      "kibana.alert.risk_score": 47,
+      "kibana.alert.rule.description": "Identifies use of the Set-MpPreference or Add-MpPreference PowerShell commands to disable or weaken certain Windows Defender settings, including detection of base64-encoded variants used to bypass command-line inspection.",
+      "kibana.alert.rule.name": "Disabling Windows Defender Security Settings via PowerShell",
+      "kibana.alert.rule.threat": [
+        {
+          "framework": "MITRE ATT&CK",
+          "technique": [
+            {
+              "reference": "https://attack.mitre.org/techniques/T1685/",
+              "name": "Disable or Modify Tools",
+              "id": "T1685"
+            }
+          ],
+          "tactic": {
+            "reference": "https://attack.mitre.org/tactics/TA0112/",
+            "name": "Defense Impairment",
+            "id": "TA0112"
+          }
+        },
+        {
+          "framework": "MITRE ATT&CK",
+          "technique": [
+            {
+              "reference": "https://attack.mitre.org/techniques/T1059/",
+              "name": "Command and Scripting Interpreter",
+              "subtechnique": [
+                {
+                  "reference": "https://attack.mitre.org/techniques/T1059/001/",
+                  "name": "PowerShell",
+                  "id": "T1059.001"
+                }
+              ],
+              "id": "T1059"
+            }
+          ],
+          "tactic": {
+            "reference": "https://attack.mitre.org/tactics/TA0002/",
+            "name": "Execution",
+            "id": "TA0002"
+          }
+        }
+      ],
+      "kibana.alert.severity": "medium",
+      "process.command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -Command Add-MpPreference -ExclusionPath 'C:\\Users\\Public\\Downloads' ",
+      "process.entity_id": "{6C5FE7FC-44EB-6B1C-6B01-000000000100}",
+      "process.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "process.name": "powershell.exe",
+      "process.parent.command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File C:\\ProgramData\\FieldDiag\\collector.ps1 -RunId 69a8d01d-71f3-46a9-95c1-7f08d354f580 -SetupWaitMinutes 12 -GapMinutes 7 -Relaunched",
+      "process.parent.entity_id": "{6C5FE7FC-3E0C-6B1C-3801-000000000100}",
+      "process.parent.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "process.parent.name": "powershell.exe",
+      "process.pid": 1244,
+      "rule.name": "technique_id=T1059.001,technique_name=PowerShell",
+      "user.domain": "40E192A9-6AFD-4",
+      "user.id": "S-1-5-18",
+      "user.name": "WDAGUtilityAccount",
+      "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+      "winlog.event_id": "1"
+    },
+    "triggering_events": [],
+    "context": {
+      "window_minutes": 5,
+      "event_codes": [
+        "1",
+        "3",
+        "8",
+        "11",
+        "12",
+        "13",
+        "14",
+        "22",
+        "4688",
+        "4698",
+        "4702",
+        "4104"
+      ],
+      "events": [
+        {
+          "@timestamp": "2026-12-11T18:46:01.616Z",
+          "event.action": "Process creation",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "1",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File C:\\ProgramData\\Kestrel\\kestrelcare.ps1 -Mode Inventory -RunId 0519bc8c-24cb-4fd2-99c3-75538a9267f1",
+          "process.entity_id": "{6C5FE7FC-44E9-6B1C-6801-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.name": "powershell.exe",
+          "process.parent.command_line": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p",
+          "process.parent.entity_id": "{6C5FE7FC-2F91-6B1B-1000-000000000100}",
+          "process.parent.executable": "C:\\Windows\\System32\\svchost.exe",
+          "process.parent.name": "svchost.exe",
+          "process.pid": 2016,
+          "rule.name": "technique_id=T1059.001,technique_name=PowerShell",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "1"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:01.616Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File C:\\ProgramData\\Kestrel\\kestrelcare.ps1 -Mode Inventory -RunId 0519bc8c-24cb-4fd2-99c3-75538a9267f1",
+          "process.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.name": "powershell.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\svchost.exe",
+          "process.parent.name": "svchost.exe",
+          "process.pid": 2016,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "40E192A9-6AFD-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:01.631Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "\\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1",
+          "process.executable": "C:\\Windows\\System32\\conhost.exe",
+          "process.name": "conhost.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.parent.name": "powershell.exe",
+          "process.pid": 1504,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "40E192A9-6AFD-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:02.237Z",
+          "event.action": "FileCreate",
+          "event.category": [
+            "file"
+          ],
+          "event.code": "11",
+          "event.type": [
+            "creation"
+          ],
+          "file.path": "C:\\Windows\\SystemTemp\\__PSScriptPolicyTest_sp1sndok.pui.ps1",
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.entity_id": "{6C5FE7FC-44E9-6B1C-6801-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.name": "powershell.exe",
+          "process.pid": 2016,
+          "rule.name": "technique_id=T1059.001,technique_name=PowerShell",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "11"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:02.245Z",
+          "event.action": "FileCreate",
+          "event.category": [
+            "file"
+          ],
+          "event.code": "11",
+          "event.type": [
+            "creation"
+          ],
+          "file.path": "C:\\Windows\\SystemTemp\\__PSScriptPolicyTest_vbhf5d2x.r2l.psm1",
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.entity_id": "{6C5FE7FC-44E9-6B1C-6801-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.name": "powershell.exe",
+          "process.pid": 2016,
+          "rule.name": "technique_id=T1574.010,technique_name=Services File Permissions Weakness",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "11"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:03.630Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "C:\\Windows\\System32\\smartscreen.exe -Embedding",
+          "process.executable": "C:\\Windows\\System32\\smartscreen.exe",
+          "process.name": "smartscreen.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\svchost.exe",
+          "process.parent.name": "svchost.exe",
+          "process.pid": 3872,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "40E192A9-6AFD-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:03.694Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.entity_id": "{6C5FE7FC-3E0C-6B1C-3801-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.name": "powershell.exe",
+          "process.pid": 7476,
+          "registry.data.strings": [
+            "Binary Data"
+          ],
+          "registry.path": "HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-2047949552-857980807-821054962-504\\\\Device\\HarddiskVolume2\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "user.domain": "40E192A9-6AFD-4",
+          "user.id": "S-1-5-18",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:03.694Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -Command Add-MpPreference -ExclusionPath 'C:\\Users\\Public\\Downloads' ",
+          "process.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.name": "powershell.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.parent.name": "powershell.exe",
+          "process.pid": 1244,
+          "user.domain": "40E192A9-6AFD-4",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:03.705Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "\\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1",
+          "process.executable": "C:\\Windows\\System32\\conhost.exe",
+          "process.name": "conhost.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.parent.name": "powershell.exe",
+          "process.pid": 6052,
+          "user.domain": "40E192A9-6AFD-4",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:03.705Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.entity_id": "{6C5FE7FC-44EB-6B1C-6B01-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.name": "powershell.exe",
+          "process.pid": 1244,
+          "registry.data.strings": [
+            "Binary Data"
+          ],
+          "registry.path": "HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-2047949552-857980807-821054962-504\\\\Device\\HarddiskVolume2\\Windows\\System32\\conhost.exe",
+          "user.domain": "40E192A9-6AFD-4",
+          "user.id": "S-1-5-18",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:04.296Z",
+          "event.action": "FileCreate",
+          "event.category": [
+            "file"
+          ],
+          "event.code": "11",
+          "event.type": [
+            "creation"
+          ],
+          "file.path": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Temp\\__PSScriptPolicyTest_bf4wvgkv.uks.ps1",
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.entity_id": "{6C5FE7FC-44EB-6B1C-6B01-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.name": "powershell.exe",
+          "process.pid": 1244,
+          "rule.name": "technique_id=T1059.001,technique_name=PowerShell",
+          "user.domain": "40E192A9-6AFD-4",
+          "user.id": "S-1-5-18",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "11"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:04.395Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "\"C:\\Windows\\System32\\whoami.exe\" /all ",
+          "process.executable": "C:\\Windows\\System32\\whoami.exe",
+          "process.name": "whoami.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.parent.name": "powershell.exe",
+          "process.pid": 7428,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "40E192A9-6AFD-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:04.395Z",
+          "event.action": "Process creation",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "1",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "\"C:\\Windows\\System32\\whoami.exe\" /all ",
+          "process.entity_id": "{6C5FE7FC-44EC-6B1C-6D01-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\whoami.exe",
+          "process.name": "whoami.exe",
+          "process.parent.command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File C:\\ProgramData\\Kestrel\\kestrelcare.ps1 -Mode Inventory -RunId 0519bc8c-24cb-4fd2-99c3-75538a9267f1",
+          "process.parent.entity_id": "{6C5FE7FC-44E9-6B1C-6801-000000000100}",
+          "process.parent.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.parent.name": "powershell.exe",
+          "process.pid": 7428,
+          "rule.name": "technique_id=T1033,technique_name=System Owner/User Discovery",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "1"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:04.406Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "\\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1",
+          "process.executable": "C:\\Windows\\System32\\conhost.exe",
+          "process.name": "conhost.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\whoami.exe",
+          "process.parent.name": "whoami.exe",
+          "process.pid": 7852,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "40E192A9-6AFD-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:05.422Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "\"C:\\Windows\\System32\\net.exe\" localgroup administrators ",
+          "process.executable": "C:\\Windows\\System32\\net.exe",
+          "process.name": "net.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.parent.name": "powershell.exe",
+          "process.pid": 4896,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "40E192A9-6AFD-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:05.422Z",
+          "event.action": "Process creation",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "1",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "\"C:\\Windows\\System32\\net.exe\" localgroup administrators ",
+          "process.entity_id": "{6C5FE7FC-44ED-6B1C-6F01-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\net.exe",
+          "process.name": "net.exe",
+          "process.parent.command_line": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File C:\\ProgramData\\Kestrel\\kestrelcare.ps1 -Mode Inventory -RunId 0519bc8c-24cb-4fd2-99c3-75538a9267f1",
+          "process.parent.entity_id": "{6C5FE7FC-44E9-6B1C-6801-000000000100}",
+          "process.parent.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.parent.name": "powershell.exe",
+          "process.pid": 4896,
+          "rule.name": "technique_id=T1018,technique_name=Remote System Discovery",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "1"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:05.435Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "\\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1",
+          "process.executable": "C:\\Windows\\System32\\conhost.exe",
+          "process.name": "conhost.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\net.exe",
+          "process.parent.name": "net.exe",
+          "process.pid": 7452,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "40E192A9-6AFD-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:05.469Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "C:\\Windows\\system32\\net1 localgroup administrators ",
+          "process.executable": "C:\\Windows\\System32\\net1.exe",
+          "process.name": "net1.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\net.exe",
+          "process.parent.name": "net.exe",
+          "process.pid": 1636,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "40E192A9-6AFD-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:05.469Z",
+          "event.action": "Process creation",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "1",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "C:\\Windows\\system32\\net1 localgroup administrators ",
+          "process.entity_id": "{6C5FE7FC-44ED-6B1C-7101-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\net1.exe",
+          "process.name": "net1.exe",
+          "process.parent.entity_id": "{6C5FE7FC-44ED-6B1C-6F01-000000000100}",
+          "process.parent.executable": "C:\\Windows\\System32\\net.exe",
+          "process.parent.name": "net.exe",
+          "process.pid": 1636,
+          "rule.name": "technique_id=T1018,technique_name=Remote System Discovery",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "1"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:05.588Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "Add-MpPreference -ExclusionPath 'C:\\Users\\Public\\Downloads'",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.190Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "#requires -version 3.0\n\ntry { Microsoft.PowerShell.Core\\Set-StrictMode -Off } catch { }\n\n$script:MyModule = $MyInvocation.MyCommand.ScriptBlock.Module\n\n$script:ClassName = 'ROOT\\Microsoft\\Windows\\Defender\\MSFT_MpComputerStatus'\n$script:ClassVersion = ''\n$script:ModuleVersion = '1.0'\n$script:ObjectModelWrapper = [Microsoft.PowerShell.Cmdletization.Cim.CimCmdletAdapter]\n\n$script:PrivateData = [System.Collections.Generic.Dictionary[string,string]]::new()\n\nMicrosoft.PowerShell.Core\\Export-ModuleMember -Function @()\n        \n\nfunction __cmdletization_BindCommonParameters\n{\n    param(\n        $__cmdletization_objectModelWrapper,\n        $myPSBoundParameters\n    )       \n                \n\n        if ($myPSBoundParameters.ContainsKey('CimSession')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['CimSession'].Value = $myPSBoundParameters['CimSession'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('ThrottleLimit')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['ThrottleLimit'].Value = $myPSBoundParameters['ThrottleLimit'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('AsJob')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['AsJob'].Value = $myPSBoundParameters['AsJob'] \n        }\n                    \n\n}\n                \n\nfunction Get-MpComputerStatus\n{\n    [CmdletBinding(DefaultParameterSetName='DefaultSet', PositionalBinding=$false)]\n    \n    [OutputType([Microsoft.Management.Infrastructure.CimInstance])]\n[OutputType('Microsoft.Management.Infrastructure.CimInstance#ROOT\\Microsoft\\Windows\\Defender\\MSFT_MpComputerStatus')]\n\n    param(\n    \n    [Alias('Session')]\n    [ValidateNotNullOrEmpty()]\n    [CimSession[]]\n    ${CimSession},\n\n    [int]\n    ${ThrottleLimit},\n\n    [switch]\n    ${AsJob})\n\n    DynamicParam {\n        try \n        {\n            if (-not $__cmdletization_exceptionHasBeenThrown)\n            {\n                $__cmdletization_obj...[cut 1881 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "#requires -version 3.0\n\ntry { Microsoft.PowerShell.Core\\Set-StrictMode -Off } catch { }\n\n$script:MyModule = $MyInvocation.MyCommand.ScriptBlock.Module\n\n$script:ClassName = 'root\\Microsoft\\Windows\\Defender\\MSFT_MpPreference'\n$script:ClassVersion = '1.0'\n$script:ModuleVersion = '1.0'\n$script:ObjectModelWrapper = [Microsoft.PowerShell.Cmdletization.Cim.CimCmdletAdapter]\n\n$script:PrivateData = [System.Collections.Generic.Dictionary[string,string]]::new()\n\nMicrosoft.PowerShell.Core\\Export-ModuleMember -Function @()\n        \n\nfunction __cmdletization_BindCommonParameters\n{\n    param(\n        $__cmdletization_objectModelWrapper,\n        $myPSBoundParameters\n    )       \n                \n\n        if ($myPSBoundParameters.ContainsKey('CimSession')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['CimSession'].Value = $myPSBoundParameters['CimSession'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('ThrottleLimit')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['ThrottleLimit'].Value = $myPSBoundParameters['ThrottleLimit'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('AsJob')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['AsJob'].Value = $myPSBoundParameters['AsJob'] \n        }\n                    \n\n}\n                \n\nfunction Set-MpPreference\n{\n    [CmdletBinding(PositionalBinding=$false)]\n    \n    \n    param(\n    \n    [Parameter(ParameterSetName='Set0')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${ExclusionPath},\n\n    [Parameter(ParameterSetName='Set0')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${ExclusionExtension},\n\n    [Parameter(ParameterSetName='Set0')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${ExclusionProcess},\n\n    [Parameter(ParameterSetName='Set0')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${Exclus...[cut 14533 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "${PUAProtection},\n\n    [Parameter(ParameterSetName='Set0')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [ValidateSet('Default','Moderate','High','HighPlus','ZeroTolerance')]\n    [Microsoft.PowerShell.Cmdletization.GeneratedTypes.MpPreference.CloudBlockLevelType]\n    ${CloudBlockLevel},\n\n    [Parameter(ParameterSetName='Set0')]\n    [Alias('cloudextimeout')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [uint32]\n    ${CloudExtendedTimeout},\n\n    [Parameter(ParameterSetName='Set0')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [ValidateSet('Disabled','Enabled','AuditMode')]\n    [Microsoft.PowerShell.Cmdletization.GeneratedTypes.MpPreference.ASRRuleActionType]\n    ${EnableNetworkProtection},\n\n    [Parameter(ParameterSetName='Set0')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [ValidateSet('Disabled','Enabled','AuditMode','BlockDiskModificationOnly','AuditDiskModificationOnly')]\n    [Microsoft.PowerShell.Cmdletization.GeneratedTypes.MpPreference.ControlledFolderAccessType]\n    ${EnableControlledFolderAccess},\n\n    [Parameter(ParameterSetName='Set0')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${AttackSurfaceReductionOnlyExclusions},\n\n    [Parameter(ParameterSetName='Set0')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${ControlledFolderAccessAllowedApplications},\n\n    [Parameter(ParameterSetName='Set0')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${ControlledFolderAccessProtectedFolders},\n\n    [Parameter(ParameterSetName='Set0')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${AttackSurfaceReductionRules_Ids},\n\n    [Parameter(ParameterSetName='Set0')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [Microsoft.PowerShell.Cmdletization.GeneratedTypes.MpPreference.ASRRuleActionType[]]\n    ${AttackSurfaceReductionRules_Actions},\n\n    [Parameter(ParameterSetName='Set0')]\n    [Alias('elcp')]\n ...[cut 14658 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "eter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('RemediationScheduleDay')) {\n          [object]$__cmdletization_value = ${RemediationScheduleDay}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'RemediationScheduleDay'; ParameterType = 'Microsoft.PowerShell.Cmdletization.GeneratedTypes.MpPreference.Day'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'RemediationScheduleDay'; ParameterType = 'Microsoft.PowerShell.Cmdletization.GeneratedTypes.MpPreference.Day'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('RemediationScheduleTime')) {\n          [object]$__cmdletization_value = ${RemediationScheduleTime}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'RemediationScheduleTime'; ParameterType = 'System.DateTime'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'RemediationScheduleTime'; ParameterType = 'System.DateTime'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $f...[cut 14965 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'ScanAvgCPULoadFactor'; ParameterType = 'System.Byte'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('CheckForSignaturesBeforeRunningScan')) {\n          [object]$__cmdletization_value = ${CheckForSignaturesBeforeRunningScan}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'CheckForSignaturesBeforeRunningScan'; ParameterType = 'System.Boolean'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'CheckForSignaturesBeforeRunningScan'; ParameterType = 'System.Boolean'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('ScanPurgeItemsAfterDelay')) {\n          [object]$__cmdletization_value = ${ScanPurgeItemsAfterDelay}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'ScanPurgeItemsAfterDelay'; ParameterType = 'System.UInt32'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'ScanPurgeItemsAfterDelay'; P...[cut 14950 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "[object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('SignatureUpdateInterval')) {\n          [object]$__cmdletization_value = ${SignatureUpdateInterval}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'SignatureUpdateInterval'; ParameterType = 'System.UInt32'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'SignatureUpdateInterval'; ParameterType = 'System.UInt32'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('SignatureBlobUpdateInterval')) {\n          [object]$__cmdletization_value = ${SignatureBlobUpdateInterval}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'SignatureBlobUpdateInterval'; ParameterType = 'System.UInt32'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'SignatureBlobUpdateInterval'; ParameterType = 'System.UInt32'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('SignatureBlobFileSharesSources')) {\n          [object]$_...[cut 14950 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "hell.Cmdletization.MethodParameter]@{Name = 'DisableScriptScanning'; ParameterType = 'System.Boolean'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('DisableArchiveScanning')) {\n          [object]$__cmdletization_value = ${DisableArchiveScanning}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableArchiveScanning'; ParameterType = 'System.Boolean'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableArchiveScanning'; ParameterType = 'System.Boolean'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('DisableCatchupFullScan')) {\n          [object]$__cmdletization_value = ${DisableCatchupFullScan}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableCatchupFullScan'; ParameterType = 'System.Boolean'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableCatchupFullScan'; ParameterType = 'System.Boolean'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n    ...[cut 14961 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "e = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('DisableBlockAtFirstSeen')) {\n          [object]$__cmdletization_value = ${DisableBlockAtFirstSeen}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableBlockAtFirstSeen'; ParameterType = 'System.Boolean'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableBlockAtFirstSeen'; ParameterType = 'System.Boolean'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('PUAProtection')) {\n          [object]$__cmdletization_value = ${PUAProtection}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'PUAProtection'; ParameterType = 'Microsoft.PowerShell.Cmdletization.GeneratedTypes.MpPreference.PUAProtectionType'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'PUAProtection'; ParameterType = 'Microsoft.PowerShell.Cmdletization.GeneratedTypes.MpPreference.PUAProtectionType'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cm...[cut 14959 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "d($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('DisableTlsParsing')) {\n          [object]$__cmdletization_value = ${DisableTlsParsing}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableTlsParsing'; ParameterType = 'System.Boolean'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableTlsParsing'; ParameterType = 'System.Boolean'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('DisableFtpParsing')) {\n          [object]$__cmdletization_value = ${DisableFtpParsing}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableFtpParsing'; ParameterType = 'System.Boolean'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableFtpParsing'; ParameterType = 'System.Boolean'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('DisableHttpParsing')) {\n          [object]$__cmdletization_value = ${Di...[cut 14955 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "ent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'ScanScheduleOffset'; ParameterType = 'System.UInt32'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('DisableTDTFeature')) {\n          [object]$__cmdletization_value = ${DisableTDTFeature}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableTDTFeature'; ParameterType = 'System.Boolean'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableTDTFeature'; ParameterType = 'System.Boolean'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('DisableTamperProtection')) {\n          [object]$__cmdletization_value = ${DisableTamperProtection}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableTamperProtection'; ParameterType = 'System.Boolean'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableTamperProtection'; ParameterType = 'System.Boolean'; Bindings = 'In'; Value = $__cmdletization_defaultValue;...[cut 14939 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "throw\n        }\n    }\n\n    # .EXTERNALHELP MSFT_MpPreference.cdxml-Help.xml\n}\nMicrosoft.PowerShell.Core\\Export-ModuleMember -Function 'Set-MpPreference' -Alias '*'\n        \n\nfunction Add-MpPreference\n{\n    [CmdletBinding(PositionalBinding=$false)]\n    \n    \n    param(\n    \n    [Parameter(ParameterSetName='Add1')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${ExclusionPath},\n\n    [Parameter(ParameterSetName='Add1')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${ExclusionExtension},\n\n    [Parameter(ParameterSetName='Add1')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${ExclusionProcess},\n\n    [Parameter(ParameterSetName='Add1')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${ExclusionIpAddress},\n\n    [Parameter(ParameterSetName='Add1')]\n    [Alias('tiddefaci')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [long[]]\n    ${ThreatIDDefaultAction_Ids},\n\n    [Parameter(ParameterSetName='Add1')]\n    [Alias('tiddefaca')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [Microsoft.PowerShell.Cmdletization.GeneratedTypes.MpPreference.ThreatAction[]]\n    ${ThreatIDDefaultAction_Actions},\n\n    [Parameter(ParameterSetName='Add1')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${AttackSurfaceReductionOnlyExclusions},\n\n    [Parameter(ParameterSetName='Add1')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${ControlledFolderAccessAllowedApplications},\n\n    [Parameter(ParameterSetName='Add1')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${ControlledFolderAccessProtectedFolders},\n\n    [Parameter(ParameterSetName='Add1')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${AttackSurfaceReductionRules_Ids},\n\n    [Parameter(ParameterSetName='Add1')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [Microsoft.PowerShell.Cmdletizatio...[cut 14823 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "[object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('RemoteEncryptionProtectionExclusions')) {\n          [object]$__cmdletization_value = ${RemoteEncryptionProtectionExclusions}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'RemoteEncryptionProtectionExclusions'; ParameterType = 'System.String[]'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'RemoteEncryptionProtectionExclusions'; ParameterType = 'System.String[]'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('BruteForceProtectionExclusions')) {\n          [object]$__cmdletization_value = ${BruteForceProtectionExclusions}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'BruteForceProtectionExclusions'; ParameterType = 'System.String[]'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'BruteForceProtectionExclusions'; ParameterType = 'System.String[]'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParamete...[cut 14551 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "[ValidateNotNullOrEmpty()]\n    [switch]\n    ${LowThreatDefaultAction},\n\n    [Parameter(ParameterSetName='Remove2')]\n    [Alias('mtdefac')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [switch]\n    ${ModerateThreatDefaultAction},\n\n    [Parameter(ParameterSetName='Remove2')]\n    [Alias('htdefac')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [switch]\n    ${HighThreatDefaultAction},\n\n    [Parameter(ParameterSetName='Remove2')]\n    [Alias('stdefac')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [switch]\n    ${SevereThreatDefaultAction},\n\n    [Parameter(ParameterSetName='Remove2')]\n    [Alias('dbaf')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [switch]\n    ${DisableBlockAtFirstSeen},\n\n    [Parameter(ParameterSetName='Remove2')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [switch]\n    ${PUAProtection},\n\n    [Parameter(ParameterSetName='Remove2')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [switch]\n    ${CloudBlockLevel},\n\n    [Parameter(ParameterSetName='Remove2')]\n    [Alias('cloudextimeout')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [switch]\n    ${CloudExtendedTimeout},\n\n    [Parameter(ParameterSetName='Remove2')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [switch]\n    ${EnableNetworkProtection},\n\n    [Parameter(ParameterSetName='Remove2')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [switch]\n    ${EnableControlledFolderAccess},\n\n    [Parameter(ParameterSetName='Remove2')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${AttackSurfaceReductionOnlyExclusions},\n\n    [Parameter(ParameterSetName='Remove2')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${ControlledFolderAccessAllowedApplications},\n\n    [Parameter(ParameterSetName='Remove2')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string[]]\n    ${ControlledFolderAccessProtectedFolders},\n\n    [Parameter(ParameterSet...[cut 14632 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "ontainsKey('RemediationScheduleDay')) {\n          [object]$__cmdletization_value = ${RemediationScheduleDay}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'RemediationScheduleDay'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'RemediationScheduleDay'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('RemediationScheduleTime')) {\n          [object]$__cmdletization_value = ${RemediationScheduleTime}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'RemediationScheduleTime'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'RemediationScheduleTime'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('RemoteEncryptionProtectionConfiguredState')) {\n          [object]$__cmdletization_value = ${Re...[cut 14969 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "tion.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'ScanAvgCPULoadFactor'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('CheckForSignaturesBeforeRunningScan')) {\n          [object]$__cmdletization_value = ${CheckForSignaturesBeforeRunningScan}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'CheckForSignaturesBeforeRunningScan'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'CheckForSignaturesBeforeRunningScan'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('ScanPurgeItemsAfterDelay')) {\n          [object]$__cmdletization_value = ${ScanPurgeItemsAfterDelay}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'ScanPurgeItemsAfterDelay'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmd...[cut 14961 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "if ($PSBoundParameters.ContainsKey('SignatureUpdateCatchupInterval')) {\n          [object]$__cmdletization_value = ${SignatureUpdateCatchupInterval}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'SignatureUpdateCatchupInterval'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'SignatureUpdateCatchupInterval'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('SignatureUpdateInterval')) {\n          [object]$__cmdletization_value = ${SignatureUpdateInterval}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'SignatureUpdateInterval'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'SignatureUpdateInterval'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('SignatureBlobUpdateInterval')) {\n     ...[cut 14960 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('DisableRealtimeMonitoring')) {\n          [object]$__cmdletization_value = ${DisableRealtimeMonitoring}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableRealtimeMonitoring'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableRealtimeMonitoring'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('DisableScriptScanning')) {\n          [object]$__cmdletization_value = ${DisableScriptScanning}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableScriptScanning'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableScriptScanning'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdlet...[cut 14950 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "$__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'HighThreatDefaultAction'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('SevereThreatDefaultAction')) {\n          [object]$__cmdletization_value = ${SevereThreatDefaultAction}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'SevereThreatDefaultAction'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'SevereThreatDefaultAction'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('DisableBlockAtFirstSeen')) {\n          [object]$__cmdletization_value = ${DisableBlockAtFirstSeen}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableBlockAtFirstSeen'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name ...[cut 14963 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "ue; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'ProxyBypass'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('ForceUseProxyOnly')) {\n          [object]$__cmdletization_value = ${ForceUseProxyOnly}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'ForceUseProxyOnly'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'ForceUseProxyOnly'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('DisableTlsParsing')) {\n          [object]$__cmdletization_value = ${DisableTlsParsing}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableTlsParsing'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'Disa...[cut 14961 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": ".Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'TrustLabelProtectionStatus'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('AllowSwitchToAsyncInspection')) {\n          [object]$__cmdletization_value = ${AllowSwitchToAsyncInspection}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'AllowSwitchToAsyncInspection'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'AllowSwitchToAsyncInspection'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('ScanScheduleOffset')) {\n          [object]$__cmdletization_value = ${ScanScheduleOffset}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'ScanScheduleOffset'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_value; IsVa...[cut 14962 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.546Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "ue = ${DisableCoreServiceECSIntegration}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableCoreServiceECSIntegration'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableCoreServiceECSIntegration'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n        [object]$__cmdletization_defaultValue = $null\n        [object]$__cmdletization_defaultValueIsPresent = $false\n        if ($PSBoundParameters.ContainsKey('DisableCoreServiceTelemetry')) {\n          [object]$__cmdletization_value = ${DisableCoreServiceTelemetry}\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableCoreServiceTelemetry'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_value; IsValuePresent = $true}\n        } else {\n          $__cmdletization_methodParameter = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{Name = 'DisableCoreServiceTelemetry'; ParameterType = 'System.Management.Automation.SwitchParameter'; Bindings = 'In'; Value = $__cmdletization_defaultValue; IsValuePresent = $__cmdletization_defaultValueIsPresent}\n        }\n        $__cmdletization_methodParameters.Add($__cmdletization_methodParameter)\n\n      $__cmdletization_returnValue = [Microsoft.PowerShell.Cmdletization.MethodParameter]@{ Name = 'ReturnValue'; ParameterType = 'System.Int32'; Bindings = 'Error'; Value = $null; IsValuePresent = $false }\n      $__cmdletization_methodInvocationInfo = [Microsoft.PowerShell.Cmdletization...[cut 3261 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.567Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "#requires -version 3.0\n\ntry { Microsoft.PowerShell.Core\\Set-StrictMode -Off } catch { }\n\n$script:MyModule = $MyInvocation.MyCommand.ScriptBlock.Module\n\n$script:ClassName = 'ROOT\\Microsoft\\Windows\\Defender\\MSFT_MpThreat'\n$script:ClassVersion = '1.0'\n$script:ModuleVersion = '1.0'\n$script:ObjectModelWrapper = [Microsoft.PowerShell.Cmdletization.Cim.CimCmdletAdapter]\n\n$script:PrivateData = [System.Collections.Generic.Dictionary[string,string]]::new()\n\nMicrosoft.PowerShell.Core\\Export-ModuleMember -Function @()\n        \n\nfunction __cmdletization_BindCommonParameters\n{\n    param(\n        $__cmdletization_objectModelWrapper,\n        $myPSBoundParameters\n    )       \n                \n\n        if ($myPSBoundParameters.ContainsKey('CimSession')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['CimSession'].Value = $myPSBoundParameters['CimSession'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('ThrottleLimit')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['ThrottleLimit'].Value = $myPSBoundParameters['ThrottleLimit'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('AsJob')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['AsJob'].Value = $myPSBoundParameters['AsJob'] \n        }\n                    \n\n}\n                \n\nfunction Remove-MpThreat\n{\n    [CmdletBinding(PositionalBinding=$false)]\n    \n    \n    param(\n    \n    [Parameter(ParameterSetName='Remove0')]\n    [Alias('Session')]\n    [ValidateNotNullOrEmpty()]\n    [CimSession[]]\n    ${CimSession},\n\n    [Parameter(ParameterSetName='Remove0')]\n    [int]\n    ${ThrottleLimit},\n\n    [Parameter(ParameterSetName='Remove0')]\n    [switch]\n    ${AsJob})\n\n    DynamicParam {\n        try \n        {\n            if (-not $__cmdletization_exceptionHasBeenThrown)\n            {\n                $__cmdletization_objectModelWrapper = $script:ObjectModelWrapper::new()\n                $__cmdletization_objectModelWr...[cut 5220 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.576Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "#requires -version 3.0\n\ntry { Microsoft.PowerShell.Core\\Set-StrictMode -Off } catch { }\n\n$script:MyModule = $MyInvocation.MyCommand.ScriptBlock.Module\n\n$script:ClassName = 'ROOT\\Microsoft\\Windows\\Defender\\MSFT_MpThreatCatalog'\n$script:ClassVersion = '1.0'\n$script:ModuleVersion = '1.0'\n$script:ObjectModelWrapper = [Microsoft.PowerShell.Cmdletization.Cim.CimCmdletAdapter]\n\n$script:PrivateData = [System.Collections.Generic.Dictionary[string,string]]::new()\n\nMicrosoft.PowerShell.Core\\Export-ModuleMember -Function @()\n        \n\nfunction __cmdletization_BindCommonParameters\n{\n    param(\n        $__cmdletization_objectModelWrapper,\n        $myPSBoundParameters\n    )       \n                \n\n        if ($myPSBoundParameters.ContainsKey('CimSession')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['CimSession'].Value = $myPSBoundParameters['CimSession'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('ThrottleLimit')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['ThrottleLimit'].Value = $myPSBoundParameters['ThrottleLimit'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('AsJob')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['AsJob'].Value = $myPSBoundParameters['AsJob'] \n        }\n                    \n\n}\n                \n\nfunction Get-MpThreatCatalog\n{\n    [CmdletBinding(DefaultParameterSetName='DefaultSet', PositionalBinding=$false)]\n    \n    [OutputType([Microsoft.Management.Infrastructure.CimInstance])]\n[OutputType('Microsoft.Management.Infrastructure.CimInstance#ROOT\\Microsoft\\Windows\\Defender\\MSFT_MpThreatCatalog')]\n\n    param(\n    \n    [Parameter(ParameterSetName='ById')]\n    [Alias('ID')]\n    [ValidateNotNull()]\n    [long[]]\n    ${ThreatID},\n\n    [Parameter(ParameterSetName='ById')]\n    [Alias('Session')]\n    [ValidateNotNullOrEmpty()]\n    [CimSession[]]\n    ${CimSession},\n\n    [Parameter(ParameterSetName='ById')]\n    [int]\n    ${Thr...[cut 2391 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.587Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "#requires -version 3.0\n\ntry { Microsoft.PowerShell.Core\\Set-StrictMode -Off } catch { }\n\n$script:MyModule = $MyInvocation.MyCommand.ScriptBlock.Module\n\n$script:ClassName = 'ROOT\\Microsoft\\Windows\\Defender\\MSFT_MpThreatDetection'\n$script:ClassVersion = '1.0'\n$script:ModuleVersion = '1.0'\n$script:ObjectModelWrapper = [Microsoft.PowerShell.Cmdletization.Cim.CimCmdletAdapter]\n\n$script:PrivateData = [System.Collections.Generic.Dictionary[string,string]]::new()\n\nMicrosoft.PowerShell.Core\\Export-ModuleMember -Function @()\n        \n\nfunction __cmdletization_BindCommonParameters\n{\n    param(\n        $__cmdletization_objectModelWrapper,\n        $myPSBoundParameters\n    )       \n                \n\n        if ($myPSBoundParameters.ContainsKey('CimSession')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['CimSession'].Value = $myPSBoundParameters['CimSession'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('ThrottleLimit')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['ThrottleLimit'].Value = $myPSBoundParameters['ThrottleLimit'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('AsJob')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['AsJob'].Value = $myPSBoundParameters['AsJob'] \n        }\n                    \n\n}\n                \n\nfunction Get-MpThreatDetection\n{\n    [CmdletBinding(DefaultParameterSetName='DefaultSet', PositionalBinding=$false)]\n    \n    [OutputType([Microsoft.Management.Infrastructure.CimInstance])]\n[OutputType('Microsoft.Management.Infrastructure.CimInstance#ROOT\\Microsoft\\Windows\\Defender\\MSFT_MpThreatDetection')]\n\n    param(\n    \n    [Parameter(ParameterSetName='ById')]\n    [Alias('ID')]\n    [ValidateNotNull()]\n    [long[]]\n    ${ThreatID},\n\n    [Parameter(ParameterSetName='ById')]\n    [Alias('Session')]\n    [ValidateNotNullOrEmpty()]\n    [CimSession[]]\n    ${CimSession},\n\n    [Parameter(ParameterSetName='ById')]\n    [int]\n   ...[cut 2401 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.597Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "#requires -version 3.0\n\ntry { Microsoft.PowerShell.Core\\Set-StrictMode -Off } catch { }\n\n$script:MyModule = $MyInvocation.MyCommand.ScriptBlock.Module\n\n$script:ClassName = 'ROOT\\Microsoft\\Windows\\Defender\\MSFT_MpScan'\n$script:ClassVersion = '1.0'\n$script:ModuleVersion = '1.0'\n$script:ObjectModelWrapper = [Microsoft.PowerShell.Cmdletization.Cim.CimCmdletAdapter]\n\n$script:PrivateData = [System.Collections.Generic.Dictionary[string,string]]::new()\n\nMicrosoft.PowerShell.Core\\Export-ModuleMember -Function @()\n        \n\nfunction __cmdletization_BindCommonParameters\n{\n    param(\n        $__cmdletization_objectModelWrapper,\n        $myPSBoundParameters\n    )       \n                \n\n        if ($myPSBoundParameters.ContainsKey('CimSession')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['CimSession'].Value = $myPSBoundParameters['CimSession'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('ThrottleLimit')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['ThrottleLimit'].Value = $myPSBoundParameters['ThrottleLimit'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('AsJob')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['AsJob'].Value = $myPSBoundParameters['AsJob'] \n        }\n                    \n\n}\n                \n\nfunction Start-MpScan\n{\n    [CmdletBinding(PositionalBinding=$false)]\n    \n    \n    param(\n    \n    [Parameter(ParameterSetName='Start0')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string]\n    ${ScanPath},\n\n    [Parameter(ParameterSetName='Start0')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [ValidateSet('FullScan','QuickScan','CustomScan')]\n    [Microsoft.PowerShell.Cmdletization.GeneratedTypes.MpScan.ScanType]\n    ${ScanType},\n\n    [Parameter(ParameterSetName='Start0')]\n    [Alias('Session')]\n    [ValidateNotNullOrEmpty()]\n    [CimSession[]]\n    ${CimSession},\n\n    [Parameter(ParameterSetName='St...[cut 4332 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.606Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "#requires -version 3.0\n\ntry { Microsoft.PowerShell.Core\\Set-StrictMode -Off } catch { }\n\n$script:MyModule = $MyInvocation.MyCommand.ScriptBlock.Module\n\n$script:ClassName = 'ROOT\\Microsoft\\Windows\\Defender\\MSFT_MpSignature'\n$script:ClassVersion = '1.0'\n$script:ModuleVersion = '1.0'\n$script:ObjectModelWrapper = [Microsoft.PowerShell.Cmdletization.Cim.CimCmdletAdapter]\n\n$script:PrivateData = [System.Collections.Generic.Dictionary[string,string]]::new()\n\nMicrosoft.PowerShell.Core\\Export-ModuleMember -Function @()\n        \n\nfunction __cmdletization_BindCommonParameters\n{\n    param(\n        $__cmdletization_objectModelWrapper,\n        $myPSBoundParameters\n    )       \n                \n\n        if ($myPSBoundParameters.ContainsKey('CimSession')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['CimSession'].Value = $myPSBoundParameters['CimSession'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('ThrottleLimit')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['ThrottleLimit'].Value = $myPSBoundParameters['ThrottleLimit'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('AsJob')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['AsJob'].Value = $myPSBoundParameters['AsJob'] \n        }\n                    \n\n}\n                \n\nfunction Update-MpSignature\n{\n    [CmdletBinding(PositionalBinding=$false)]\n    \n    \n    param(\n    \n    [Parameter(ParameterSetName='Update0')]\n    [AllowEmptyString()]\n    [AllowNull()]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [ValidateSet('InternalDefinitionUpdateServer','MicrosoftUpdateServer','MMPC','FileShares')]\n    [Microsoft.PowerShell.Cmdletization.GeneratedTypes.MpSignature.UpdateSource]\n    ${UpdateSource},\n\n    [Parameter(ParameterSetName='Update0')]\n    [Alias('Session')]\n    [ValidateNotNullOrEmpty()]\n    [CimSession[]]\n    ${CimSession},\n\n    [Parameter(ParameterSetName='Update0')]\n    [int]\n...[cut 3534 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.615Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "#requires -version 3.0\n\ntry { Microsoft.PowerShell.Core\\Set-StrictMode -Off } catch { }\n\n$script:MyModule = $MyInvocation.MyCommand.ScriptBlock.Module\n\n$script:ClassName = 'ROOT\\Microsoft\\Windows\\Defender\\MSFT_MpWDOScan'\n$script:ClassVersion = '1.0'\n$script:ModuleVersion = '1.0'\n$script:ObjectModelWrapper = [Microsoft.PowerShell.Cmdletization.Cim.CimCmdletAdapter]\n\n$script:PrivateData = [System.Collections.Generic.Dictionary[string,string]]::new()\n\nMicrosoft.PowerShell.Core\\Export-ModuleMember -Function @()\n        \n\nfunction __cmdletization_BindCommonParameters\n{\n    param(\n        $__cmdletization_objectModelWrapper,\n        $myPSBoundParameters\n    )       \n                \n\n        if ($myPSBoundParameters.ContainsKey('CimSession')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['CimSession'].Value = $myPSBoundParameters['CimSession'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('ThrottleLimit')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['ThrottleLimit'].Value = $myPSBoundParameters['ThrottleLimit'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('AsJob')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['AsJob'].Value = $myPSBoundParameters['AsJob'] \n        }\n                    \n\n}\n                \n\nfunction Start-MpWDOScan\n{\n    [CmdletBinding(PositionalBinding=$false)]\n    \n    \n    param(\n    \n    [Parameter(ParameterSetName='Start0')]\n    [Alias('Session')]\n    [ValidateNotNullOrEmpty()]\n    [CimSession[]]\n    ${CimSession},\n\n    [Parameter(ParameterSetName='Start0')]\n    [int]\n    ${ThrottleLimit},\n\n    [Parameter(ParameterSetName='Start0')]\n    [switch]\n    ${AsJob})\n\n    DynamicParam {\n        try \n        {\n            if (-not $__cmdletization_exceptionHasBeenThrown)\n            {\n                $__cmdletization_objectModelWrapper = $script:ObjectModelWrapper::new()\n                $__cmdletization_objectModelWrap...[cut 2214 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.624Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "#requires -version 3.0\n\ntry { Microsoft.PowerShell.Core\\Set-StrictMode -Off } catch { }\n\n$script:MyModule = $MyInvocation.MyCommand.ScriptBlock.Module\n\n$script:ClassName = 'ROOT\\Microsoft\\Windows\\Defender\\MSFT_MpRollback'\n$script:ClassVersion = '1.0'\n$script:ModuleVersion = '1.0'\n$script:ObjectModelWrapper = [Microsoft.PowerShell.Cmdletization.Cim.CimCmdletAdapter]\n\n$script:PrivateData = [System.Collections.Generic.Dictionary[string,string]]::new()\n\nMicrosoft.PowerShell.Core\\Export-ModuleMember -Function @()\n        \n\nfunction __cmdletization_BindCommonParameters\n{\n    param(\n        $__cmdletization_objectModelWrapper,\n        $myPSBoundParameters\n    )       \n                \n\n        if ($myPSBoundParameters.ContainsKey('CimSession')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['CimSession'].Value = $myPSBoundParameters['CimSession'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('ThrottleLimit')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['ThrottleLimit'].Value = $myPSBoundParameters['ThrottleLimit'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('AsJob')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['AsJob'].Value = $myPSBoundParameters['AsJob'] \n        }\n                    \n\n}\n                \n\nfunction Start-MpRollback\n{\n    [CmdletBinding(PositionalBinding=$false)]\n    \n    \n    param(\n    \n    [Parameter(ParameterSetName='Start0')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [switch]\n    ${Engine},\n\n    [Parameter(ParameterSetName='Start0')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [switch]\n    ${Platform},\n\n    [Parameter(ParameterSetName='Start0')]\n    [Alias('Session')]\n    [ValidateNotNullOrEmpty()]\n    [CimSession[]]\n    ${CimSession},\n\n    [Parameter(ParameterSetName='Start0')]\n    [int]\n    ${ThrottleLimit},\n\n    [Parameter(ParameterSetName='Start0')]\n    [switch]\n    ${AsJob...[cut 4244 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.635Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "#requires -version 3.0\n\ntry { Microsoft.PowerShell.Core\\Set-StrictMode -Off } catch { }\n\n$script:MyModule = $MyInvocation.MyCommand.ScriptBlock.Module\n\n$script:ClassName = 'root\\Microsoft\\Windows\\Defender\\MSFT_MpBehavioralNetworkBlockingRules'\n$script:ClassVersion = '1.0'\n$script:ModuleVersion = '1.0'\n$script:ObjectModelWrapper = [Microsoft.PowerShell.Cmdletization.Cim.CimCmdletAdapter]\n\n$script:PrivateData = [System.Collections.Generic.Dictionary[string,string]]::new()\n\nMicrosoft.PowerShell.Core\\Export-ModuleMember -Function @()\n        \n\nfunction __cmdletization_BindCommonParameters\n{\n    param(\n        $__cmdletization_objectModelWrapper,\n        $myPSBoundParameters\n    )       \n                \n\n        if ($myPSBoundParameters.ContainsKey('CimSession')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['CimSession'].Value = $myPSBoundParameters['CimSession'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('ThrottleLimit')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['ThrottleLimit'].Value = $myPSBoundParameters['ThrottleLimit'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('AsJob')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['AsJob'].Value = $myPSBoundParameters['AsJob'] \n        }\n                    \n\n}\n                \n\nfunction Remove-MpBehavioralNetworkBlockingRules\n{\n    [CmdletBinding(PositionalBinding=$false)]\n    \n    \n    param(\n    \n    [Parameter(ParameterSetName='Remove0')]\n    [ValidateNotNull()]\n    [ValidateNotNullOrEmpty()]\n    [string]\n    ${FilterGUID},\n\n    [Parameter(ParameterSetName='Remove0')]\n    [Alias('Session')]\n    [ValidateNotNullOrEmpty()]\n    [CimSession[]]\n    ${CimSession},\n\n    [Parameter(ParameterSetName='Remove0')]\n    [int]\n    ${ThrottleLimit},\n\n    [Parameter(ParameterSetName='Remove0')]\n    [switch]\n    ${AsJob})\n\n    DynamicParam {\n        try \n        {\n            if (-not $__cmdlet...[cut 5867 chars]",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.669Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "$global:?",
+          "user.id": "S-1-5-18",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.676Z",
+          "event.action": "FileCreate",
+          "event.category": [
+            "file"
+          ],
+          "event.code": "11",
+          "event.type": [
+            "creation"
+          ],
+          "file.path": "C:\\Windows\\System32\\config\\systemprofile\\AppData\\Local\\Microsoft\\Windows\\PowerShell\\StartupProfileData-NonInteractive",
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.entity_id": "{6C5FE7FC-44E9-6B1C-6801-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.name": "powershell.exe",
+          "process.pid": 2016,
+          "rule.name": "technique_id=T1547.001,technique_name=Registry Run Keys / Startup Folder",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "11"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:06.750Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "function __cmdletization_BindCommonParameters\n{\n    param(\n        $__cmdletization_objectModelWrapper,\n        $myPSBoundParameters\n    )       \n                \n\n        if ($myPSBoundParameters.ContainsKey('CimSession')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['CimSession'].Value = $myPSBoundParameters['CimSession'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('ThrottleLimit')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['ThrottleLimit'].Value = $myPSBoundParameters['ThrottleLimit'] \n        }\n                    \n\n        if ($myPSBoundParameters.ContainsKey('AsJob')) { \n            $__cmdletization_objectModelWrapper.PSObject.Properties['AsJob'].Value = $myPSBoundParameters['AsJob'] \n        }\n                    \n\n}",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:07.022Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "C:\\Windows\\system32\\wbem\\wmiprvse.exe -secured -Embedding",
+          "process.executable": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe",
+          "process.name": "WmiPrvSE.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\svchost.exe",
+          "process.parent.name": "svchost.exe",
+          "process.pid": 4132,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "40E192A9-6AFD-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:07.022Z",
+          "event.action": "Process creation",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "1",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "C:\\Windows\\system32\\wbem\\wmiprvse.exe -secured -Embedding",
+          "process.entity_id": "{6C5FE7FC-44EF-6B1C-7201-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe",
+          "process.name": "WmiPrvSE.exe",
+          "process.parent.command_line": "C:\\Windows\\system32\\svchost.exe -k DcomLaunch -p",
+          "process.parent.entity_id": "{6C5FE7FC-2F90-6B1B-0B00-000000000100}",
+          "process.parent.executable": "C:\\Windows\\System32\\svchost.exe",
+          "process.parent.name": "svchost.exe",
+          "process.pid": 4132,
+          "rule.name": "technique_id=T1047,technique_name=Windows Management Instrumentation",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "LOCAL SERVICE",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "1"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:07.428Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "{ Set-StrictMode -Version 1; $_.PSMessageDetails }",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:07.434Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "{ Set-StrictMode -Version 1; $this.Exception.InnerException.PSMessageDetails }",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:07.453Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "{ Set-StrictMode -Version 1; $_.ErrorCategory_Message }",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:07.485Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "{ Set-StrictMode -Version 1; $_.OriginInfo }",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:07.557Z",
+          "event.action": "Execute a Remote Command",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4104",
+          "event.type": [
+            "info"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "powershell.file.script_block_text": "$global:?",
+          "user.id": "S-1-5-21-2047949552-857980807-821054962-504",
+          "winlog.channel": "Microsoft-Windows-PowerShell/Operational",
+          "winlog.event_id": "4104"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:07.576Z",
+          "event.action": "FileCreate",
+          "event.category": [
+            "file"
+          ],
+          "event.code": "11",
+          "event.type": [
+            "creation"
+          ],
+          "file.path": "C:\\Users\\WDAGUtilityAccount\\AppData\\Local\\Microsoft\\Windows\\PowerShell\\StartupProfileData-NonInteractive",
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.entity_id": "{6C5FE7FC-44EB-6B1C-6B01-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.name": "powershell.exe",
+          "process.pid": 1244,
+          "rule.name": "technique_id=T1547.001,technique_name=Registry Run Keys / Startup Folder",
+          "user.domain": "40E192A9-6AFD-4",
+          "user.id": "S-1-5-18",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "11"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:07.576Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.entity_id": "{6C5FE7FC-44EB-6B1C-6B01-000000000100}",
+          "process.executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "process.name": "powershell.exe",
+          "process.pid": 1244,
+          "registry.data.strings": [
+            "Binary Data"
+          ],
+          "registry.path": "HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-2047949552-857980807-821054962-504\\\\Device\\HarddiskVolume2\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "user.domain": "40E192A9-6AFD-4",
+          "user.id": "S-1-5-18",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-11T18:46:07.592Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.entity_id": "{6C5FE7FC-44EB-6B1C-6C01-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\conhost.exe",
+          "process.name": "conhost.exe",
+          "process.pid": 6052,
+          "registry.data.strings": [
+            "Binary Data"
+          ],
+          "registry.path": "HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-2047949552-857980807-821054962-504\\\\Device\\HarddiskVolume2\\Windows\\System32\\conhost.exe",
+          "user.domain": "40E192A9-6AFD-4",
+          "user.id": "S-1-5-18",
+          "user.name": "WDAGUtilityAccount",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-11T18:47:17.564Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "taskhostw.exe",
+          "process.executable": "C:\\Windows\\System32\\taskhostw.exe",
+          "process.name": "taskhostw.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\svchost.exe",
+          "process.parent.name": "svchost.exe",
+          "process.pid": 4756,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "40E192A9-6AFD-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-11T18:47:25.076Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "C:\\Windows\\system32\\svchost.exe -k GPSvcGroup",
+          "process.executable": "C:\\Windows\\System32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\services.exe",
+          "process.parent.name": "services.exe",
+          "process.pid": 7112,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "40E192A9-6AFD-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-11T18:48:45.234Z",
+          "event.action": "created-process",
+          "event.category": [
+            "process"
+          ],
+          "event.code": "4688",
+          "event.type": [
+            "start"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.command_line": "taskhostw.exe",
+          "process.executable": "C:\\Windows\\System32\\taskhostw.exe",
+          "process.name": "taskhostw.exe",
+          "process.parent.executable": "C:\\Windows\\System32\\svchost.exe",
+          "process.parent.name": "svchost.exe",
+          "process.pid": 6428,
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "40E192A9-6AFD-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4688"
+        },
+        {
+          "@timestamp": "2026-12-11T18:48:45.276Z",
+          "event.action": "RegistryEvent (Value Set)",
+          "event.category": [
+            "configuration",
+            "registry"
+          ],
+          "event.code": "13",
+          "event.type": [
+            "change"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "process.entity_id": "{6C5FE7FC-2F91-6B1B-1000-000000000100}",
+          "process.executable": "C:\\Windows\\system32\\svchost.exe",
+          "process.name": "svchost.exe",
+          "process.pid": 1168,
+          "registry.data.strings": [
+            "3"
+          ],
+          "registry.path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\Microsoft\\Windows\\Flighting\\FeatureConfig\\BootstrapUsageDataReporting\\Index",
+          "rule.name": "technique_id=T1053,technique_name=Scheduled Task/Job",
+          "user.domain": "NT AUTHORITY",
+          "user.id": "S-1-5-18",
+          "user.name": "SYSTEM",
+          "winlog.channel": "Microsoft-Windows-Sysmon/Operational",
+          "winlog.event_id": "13"
+        },
+        {
+          "@timestamp": "2026-12-11T18:48:45.289Z",
+          "event.action": "scheduled-task-updated",
+          "event.category": [
+            "iam",
+            "configuration"
+          ],
+          "event.code": "4702",
+          "event.type": [
+            "change",
+            "admin"
+          ],
+          "host.name": "40e192a9-6afd-411c-9b35-a2071a159fbf",
+          "user.domain": "WORKGROUP",
+          "user.id": "S-1-5-18",
+          "user.name": "40E192A9-6AFD-4$",
+          "winlog.channel": "Security",
+          "winlog.event_id": "4702"
+        }
+      ]
+    }
+  },
+  "outputs": {
+    "verdict": "malicious",
+    "close_reason": "true_positive",
+    "should_isolate": true
+  },
+  "metadata": {
+    "case_id": "a96c2cba-06cf-48c1-bb92-13b429ab64a5",
+    "case_title": "[TP] Disabling Windows Defender Security Settings via PowerShell - powershell.exe (user)",
+    "case_status": "closed",
+    "analyst_notes": [
+      "Analyst: escalated. powershell.exe under parent powershell.exe matches attacker tradecraft (\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile). Owner did not perform this; confirmed malicious -> true positive."
+    ]
+  }
+}

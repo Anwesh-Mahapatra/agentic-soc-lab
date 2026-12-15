@@ -2,3 +2,5 @@
 sandbox/tools/
 .venv/
 __pycache__/
+sandbox/runs/
+Claude outputs/

@@ -13,7 +13,7 @@ Writes:
 Analyst notes go to metadata only, never to inputs: the agent must not see the answer.
 
 Usage (from the agentic-soc-lab folder):
-  uv run export_dataset.py --version v1
+  uv run export_dataset.py --version clean2
 
 .env needs:
   ES_URL=http://localhost:9200
@@ -24,6 +24,7 @@ Usage (from the agentic-soc-lab folder):
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -60,6 +61,52 @@ LOGS_INDEX = "winlogbeat-*"
 MAX_STR = 2000      # long strings (script blocks) are cut to this length
 CHUNK = 50          # alerts per bulk request
 
+# Lab-harness bookkeeping leak: KestrelCare and run-atomics write their own ground truth
+# (actor, expected_verdict, technique, paired_with) and this gets logged to PowerShell 4104/4103
+# as the Write-Manifest functions run. A real host never narrates "this is benign/malicious" into
+# its own logs, so these events are a lab artifact that would let the agent read the answer. Drop
+# any event whose text carries these tokens from triggering_events and context (not the dataset label).
+# Only ORCHESTRATOR-SOURCE identifiers (function/variable names, bookkeeping) and a bare "atomic"
+# safety net. Deliberately NOT here: real on-host artifact names an analyst should see and that
+# appear on BOTH sides (kestrelcare vendor/task name, svchealthcheck/healthsvc attacker task+key,
+# fielddiag/collector.ps1 attacker masquerade files). Those are evidence, not the answer.
+LEAK_TOKENS = [
+    "expected_verdict", "expected_rule", "paired_with",
+    "write-manifest", "invoke-child", "copy-manifest",
+    "neutraldir", "labruns", "manifest.jsonl",
+    "setupwaitminutes", "gapminutes",
+    "cradletask", "cradleenc", "b64task", "b64enc", "socgholish",
+    "atomic-red-team", "atomic_test", "lab_setup", "atomic",
+]
+# Lab-environment leak: Windows Sandbox always logs in as the built-in WDAGUtilityAccount, and it
+# shows up on ~1/3 of all events (user.name, C:\Users\WDAGUtilityAccount\... paths, command lines).
+# It is on BOTH benign and malicious events, so it does not give away the label, but it tells the
+# agent "this is a test box" - in the clean1 baseline the agent cited "sandbox context" as a reason
+# not to isolate a real attack. A real host has a normal user, so every exported string (alert and
+# events) gets this name swapped for an ordinary-looking one. Elasticsearch itself is not changed.
+LAB_USER = "WDAGUtilityAccount"
+LAB_USER_ALIAS = "dmorgan"          # the Kestrel Freight employee the agent sees instead
+_LAB_USER_RE = re.compile(re.escape(LAB_USER), re.IGNORECASE)
+
+LEAK_TEXT_FIELDS = [
+    "powershell.file.script_block_text", "process.command_line",
+    "process.parent.command_line", "registry.data.strings", "message",
+]
+
+
+def is_lab_noise(source):
+    """True if this event is lab-harness bookkeeping (manifest writer), not real telemetry."""
+    flatv = flat(source)
+    for field in LEAK_TEXT_FIELDS:
+        v = flatv.get(field)
+        if v is None:
+            continue
+        text = (" ".join(v) if isinstance(v, list) else str(v)).lower()
+        if any(tok in text for tok in LEAK_TOKENS):
+            return True
+    return False
+
+
 
 def flat(doc, prefix=""):
     """Flatten nested _source into dotted keys, so object and dotted forms look the same."""
@@ -81,8 +128,17 @@ def trim(value):
     return value
 
 
+def rename_lab_user(value):
+    """Swap the sandbox user name for LAB_USER_ALIAS in a string, or in every string of a list."""
+    if isinstance(value, str):
+        return _LAB_USER_RE.sub(LAB_USER_ALIAS, value)
+    if isinstance(value, list):
+        return [rename_lab_user(v) for v in value]
+    return value
+
+
 def clean(doc):
-    return {k: trim(v) for k, v in sorted(flat(doc).items())}
+    return {k: rename_lab_user(trim(v)) for k, v in sorted(flat(doc).items())}
 
 
 class Elastic:
@@ -131,6 +187,12 @@ def load_cases(el):
 
 
 def close_reason(case):
+    # Kibana 9.5 field library: values live in extended_fields, keyed "<name>_as_<type>".
+    # Verified 11 Dec 2026 on 9.5.6: a value set in the UI appears here; customFields stays [].
+    value = (case.get("extended_fields") or {}).get("analyst_close_reason_as_keyword")
+    if value:
+        return value.strip()
+    # Legacy custom fields (pre-9.5 cases) as fallback
     for f in case.get("customFields") or []:
         if f.get("key") == "analyst_close_reason":
             return (f.get("value") or "").strip()
@@ -224,18 +286,19 @@ def main():
             trig, before, after = results[3 * n], results[3 * n + 1], results[3 * n + 2]
             seen, context = set(), []
             for h in list(reversed(before)) + after:
-                if h["_id"] not in seen:
+                if h["_id"] not in seen and not is_lab_noise(h["_source"]):
                     seen.add(h["_id"])
                     context.append(clean(h["_source"]))
             case, reason = next((j[1], j[2]) for j in chunk if j[0] == alert_id)
             notes = next(j[3] for j in chunk if j[0] == alert_id)
             label = LABELS[reason]
-            alert = {k: trim(v) for k, v in sorted(alerts[alert_id].items()) if k != "kibana.alert.ancestors"}
+            alert = {k: rename_lab_user(trim(v)) for k, v in sorted(alerts[alert_id].items())
+                     if k != "kibana.alert.ancestors"}
             example = {
                 "example_id": alert_id,
                 "inputs": {
                     "alert": alert,
-                    "triggering_events": [clean(h["_source"]) for h in trig],
+                    "triggering_events": [clean(h["_source"]) for h in trig if not is_lab_noise(h["_source"])],
                     "context": {"window_minutes": args.minutes, "event_codes": CONTEXT_CODES, "events": context},
                 },
                 "outputs": {"verdict": label, "close_reason": reason, "should_isolate": label == "malicious"},
@@ -251,7 +314,8 @@ def main():
         "version": args.version,
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "source": {"elasticsearch": el.es, "kibana": el.kb, "alerts_index": ALERTS_INDEX, "logs_index": LOGS_INDEX},
-        "settings": {"window_minutes": args.minutes, "max_events": args.max_events, "event_codes": CONTEXT_CODES},
+        "settings": {"window_minutes": args.minutes, "max_events": args.max_events, "event_codes": CONTEXT_CODES,
+                     "renamed_user": {LAB_USER: LAB_USER_ALIAS}},
         "counts": counts,
         "examples": sum(counts.values()),
         "cases_used": [{"case_id": c["id"], "title": c["title"], "close_reason": r} for c, r in labelled],

@@ -1,0 +1,6 @@
+name: ai_verdict
+label: AI verdict
+type: keyword
+control: SELECT_BASIC
+metadata:
+  options: [malicious, benign]

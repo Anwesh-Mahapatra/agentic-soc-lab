@@ -7,6 +7,11 @@
       <SandboxFolder>C:\lab</SandboxFolder>
       <ReadOnly>true</ReadOnly>
     </MappedFolder>
+    <MappedFolder>
+      <HostFolder>C:\Users\anwes\projects\agentic-soc-lab\sandbox\runs</HostFolder>
+      <SandboxFolder>C:\runs</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
   </MappedFolders>
   <LogonCommand>
     <Command>powershell.exe -ExecutionPolicy Bypass -File C:\lab\bootstrap.ps1</Command>

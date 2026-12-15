@@ -1,0 +1,8 @@
+name: analyst_close_reason
+label: Analyst close reason
+type: keyword
+control: SELECT_BASIC
+metadata:
+  options: [true_positive, benign_positive, false_positive]
+validation:
+  required_on_close: true
