@@ -52,7 +52,7 @@ via WMI so its parent is WmiPrvSE.exe. Both are realistic attacker tradecraft.
 ## Labels
 analyst_close_reason (Kibana 9.5 field library, global, required-on-close):
 true_positive -> malicious; benign_positive / false_positive -> benign.
-Stored in extended_fields.analyst_close_reason_as_keyword (export_dataset.py reads this).
+Stored in extended_fields.analyst_close_reason_as_keyword (dataset_builder/export_dataset.py reads this).
 
 ## Same event, two alerts (read before quoting the score)
 Several examples are ONE log event caught by TWO rules (identical timestamps),

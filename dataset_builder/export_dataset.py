@@ -13,7 +13,7 @@ Writes:
 Analyst notes go to metadata only, never to inputs: the agent must not see the answer.
 
 Usage (from the agentic-soc-lab folder):
-  uv run export_dataset.py --version clean2
+  uv run python -m dataset_builder.export_dataset --version clean3
 
 .env needs:
   ES_URL=http://localhost:9200

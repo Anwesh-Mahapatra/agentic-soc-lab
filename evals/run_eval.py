@@ -13,8 +13,8 @@ Scored three ways (grade the work, not just the final answer - cf. Elastic's SOC
   investigated       the agent ran search_logs before deciding     (grounding - no blind verdicts)
 
 Usage (from the agentic-soc-lab folder):
-  uv run run_eval.py                         # dataset triage-clean1, 1 repetition
-  uv run run_eval.py --dataset triage-clean1 --reps 3
+  uv run python -m evals.run_eval                                    # dataset triage-clean1, 1 repetition
+  uv run python -m evals.run_eval --dataset triage-clean1 --reps 3 --prefix my-experiment
 
 .env needs ANTHROPIC_API_KEY and LANGSMITH_API_KEY (tracing on).
 """
@@ -24,7 +24,7 @@ import uuid
 from dotenv import load_dotenv
 from langsmith import Client
 
-from triage_context import agent, build_context, format_alert
+from agent.triage_agent import agent, build_context, format_alert
 
 load_dotenv()
 client = Client()
@@ -63,6 +63,11 @@ def investigated(outputs: dict) -> bool:
     return outputs["searched"]
 
 
+def grounded_verdict(outputs, reference_outputs):
+    # This score exists to make lucky guesses and placeholder answers fail
+    return outputs["searched"] and (outputs["verdict"] == reference_outputs["verdict"])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", default="triage-clean1", help="LangSmith dataset name")
@@ -74,7 +79,7 @@ def main():
     results = client.evaluate(
         run_triage,
         data=args.dataset,
-        evaluators=[verdict_correct, isolation_correct, investigated],
+        evaluators=[verdict_correct, isolation_correct, investigated, grounded_verdict],
         experiment_prefix=args.prefix,
         num_repetitions=args.reps,
         max_concurrency=args.concurrency,

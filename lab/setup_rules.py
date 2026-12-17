@@ -9,7 +9,7 @@ Why only "Data Source: Sysmon":
 Safe to re-run: install only adds/updates Elastic rules, and enable is idempotent.
 Rules run with the privileges of the user who enabled them (here: elastic).
 
-Run:  uv run python setup_rules.py
+Run:  uv run python -m lab.setup_rules
 """
 import os
 import sys
@@ -18,7 +18,7 @@ from pathlib import Path
 import requests
 from dotenv import load_dotenv
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]   # repo root (this file lives in lab/)
 load_dotenv(ROOT / ".env")
 KB = os.environ["KIBANA_URL"].rstrip("/")
 s = requests.Session()

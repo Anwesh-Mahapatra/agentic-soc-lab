@@ -1,5 +1,5 @@
 """
-triage_context.py - SOC triage agent for the Kestrel Freight lab.
+triage_agent.py - SOC triage agent for the Kestrel Freight lab.
 
 The agent gets one Elastic alert, investigates with search_logs and lookup_asset,
 and returns a structured TriageVerdict (verdict, assessment, confidence,
@@ -22,8 +22,9 @@ from pydantic import BaseModel, Field
 
 load_dotenv()                      # loads ANTHROPIC_API_KEY and LANGSMITH_* from .env
 
-CASES_FILE = Path(__file__).parent / "cases.json"            # old fake case history (unused for now)
-DATASET_DIR = Path(__file__).parent / "datasets" / "clean1" / "examples"
+ROOT = Path(__file__).resolve().parents[1]                  # repo root
+CASES_FILE = ROOT / "legacy" / "cases.json"            # old fake case history (unused for now)
+DATASET_DIR = ROOT / "datasets" / "clean1" / "examples"
 MAX_SEARCHES = 5                   # max search_logs calls per alert, so the agent can't loop forever
 
 checkpointer = InMemorySaver()     # remembers each conversation (thread) so an interrupted run can resume
@@ -177,6 +178,8 @@ def find_similar_cases(rule: str, host: str, process: str, command_line: str = "
 # ---------------------------------------------------------------------------
 SYSTEM_PROMPT = """You are a SOC analyst triaging one Elastic alert.
 Investigate with search_logs before deciding, and look up the asset with lookup_asset.
+You must call search_logs at least once before you return the structured verdict.
+Returning the structured verdict ends the investigation immediately and cannot be undone, so never return a placeholder or partial verdict. Only describe searches you actually ran.
 Never invent evidence. Always state which host you searched; never claim activity is absent beyond what you searched.
 
 When you are done investigating, return your decision as the structured verdict:

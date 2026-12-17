@@ -37,7 +37,7 @@ sandbox/config/winlogbeat.yml):
      the command directly instead") is applied to all four.]
 
   2. The launching command line becomes process.parent.command_line on every spawned test
-     process, and triage_context.py both SEARCHES and DISPLAYS that field. So the script's own
+     process, and agent/triage_agent.py both SEARCHES and DISPLAYS that field. So the script's own
      path (C:\lab\atomics\run-atomics.ps1) is itself an "atomic" leak. ===> The script
      re-launches itself from a neutral path (C:\ProgramData\FieldDiag\collector.ps1) and runs
      the tests from there, so every test's parent command line is neutral. (Satisfies "run the
@@ -216,7 +216,7 @@ Write-Host "Setup done. Waiting $SetupWaitMinutes min so setup events fall outsi
 Start-Sleep -Seconds ($SetupWaitMinutes * 60)
 
 # ---------- Run the tests ----------
-# export_dataset.py pulls +/-5 min of host logs around each alert's original event time.
+# dataset_builder/export_dataset.py pulls +/-5 min of host logs around each alert's original event time.
 # Tests closer than 5 min apart would put one test's events inside another test's context.
 for ($i = 0; $i -lt $tests.Count; $i++) {
     $t = $tests[$i]

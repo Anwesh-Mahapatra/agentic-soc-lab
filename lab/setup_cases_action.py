@@ -10,7 +10,7 @@ Elastic's add_rule_actions is NOT idempotent (each run adds another Cases action
 So this script first checks every rule and only adds the action where it is missing.
 Re-running is therefore safe.
 
-Run:  uv run python setup_cases_action.py
+Run:  uv run python -m lab.setup_cases_action
 """
 import os
 import sys
@@ -19,7 +19,7 @@ from pathlib import Path
 import requests
 from dotenv import load_dotenv
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]   # repo root (this file lives in lab/)
 load_dotenv(ROOT / ".env")
 KB = os.environ["KIBANA_URL"].rstrip("/")
 s = requests.Session()

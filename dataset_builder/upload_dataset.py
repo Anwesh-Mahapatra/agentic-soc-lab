@@ -9,9 +9,9 @@ Freeze guard: refuses to overwrite an existing LangSmith dataset. To re-upload a
 changes, pick a new --name (versions are immutable on purpose, like datasets/<version>).
 
 Usage (from the agentic-soc-lab folder):
-  uv run upload_dataset.py                       # version clean1 -> dataset "triage-clean1"
-  uv run upload_dataset.py --version clean1
-  uv run upload_dataset.py --version clean2 --name triage-clean2
+  uv run python -m dataset_builder.upload_dataset                       # version clean1 -> dataset "triage-clean1"
+  uv run python -m dataset_builder.upload_dataset --version clean1
+  uv run python -m dataset_builder.upload_dataset --version clean2 --name triage-clean2
 
 .env needs LANGSMITH_API_KEY (and LANGSMITH_ENDPOINT if you are on the EU instance).
 """
@@ -33,7 +33,7 @@ def main():
     name = args.name or f"triage-{args.version}"
     examples_dir = Path(args.out) / args.version / "examples"
     if not examples_dir.is_dir():
-        raise SystemExit(f"{examples_dir} not found - run: uv run export_dataset.py --version {args.version}")
+        raise SystemExit(f"{examples_dir} not found - run: uv run python -m dataset_builder.export_dataset --version {args.version}")
 
     load_dotenv()
     client = Client()

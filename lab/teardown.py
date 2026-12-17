@@ -13,8 +13,8 @@ Safety:
   - --dry-run shows the plan and stops
 
 Run from the project folder:
-  uv run python teardown.py --dry-run
-  uv run python teardown.py
+  uv run python -m lab.teardown --dry-run
+  uv run python -m lab.teardown
 """
 import argparse
 import os
@@ -31,7 +31,7 @@ from langsmith import Client
 # Only these LangSmith datasets are ever touched - add names here on purpose, never wildcards
 LS_DATASETS = ["triage-v1", "triage-evals"]
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]   # repo root (this file lives in lab/)
 DATASETS_DIR = ROOT / "datasets"
 WAIT_SECONDS = 600  # max wait for Elastic + Kibana to come back
 
