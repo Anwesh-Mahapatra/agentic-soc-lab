@@ -7,6 +7,7 @@ dependencies = [
     "langchain>=1.5.2",
     "langchain-anthropic>=1.7.12",
     "langchain-google-genai>=4.5.2",
+    "langchain-mcp-adapters>=0.3.2",
     "langchain-openai>=1.8.5",
     "langchain-tavily>=0.2.18",
     "python-dotenv>=1.2.4",
